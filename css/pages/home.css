@@ -1,6 +1,13 @@
+/* remove a margem padrão do navegador, que somava 16px à altura e gerava rolagem */
+body {
+  margin: 0;
+}
+
+/* tamanhos acompanham a altura da tela para tudo caber sem rolagem */
 .avatar-section img {
-  width: 250px;
-  height: 250px;
+  display: block;
+  width: clamp(110px, 30vh, 250px);
+  height: clamp(110px, 30vh, 250px);
 }
 
 .identity h1 {
@@ -16,7 +23,7 @@
 .actions {
   display: flex;
   gap: 1rem;
-  margin-top: 1rem;
+  margin-top: clamp(0rem, 1.5vh, 1rem);
 }
 
 .btn {
@@ -37,7 +44,7 @@
 .social {
   display: flex;
   gap: 1.5rem;
-  margin-top: 2rem;
+  margin-top: clamp(0.5rem, 3vh, 2rem);
   font-size: 2rem;
 }
 
@@ -53,8 +60,8 @@
   }
 
   .avatar-section img {
-    width: 120px;
-    height: 120px;
+    width: clamp(90px, 18vh, 120px);
+    height: clamp(90px, 18vh, 120px);
   }
 
   .identity h1 {
@@ -63,16 +70,64 @@
 
   .identity p {
     font-size: 0.9rem;
-    padding: 0 1rem;
+    padding: 0 0.5rem;
   }
 
+  /* botões lado a lado para economizar altura */
   .actions {
-    flex-direction: column;
     width: 100%;
+    justify-content: center;
   }
 
   .btn {
-    width: 80%;
-    margin: 0 auto;
+    flex: 1;
+    max-width: 160px;
+    padding: 0.6rem 1rem;
+    text-align: center;
+  }
+
+  .social {
+    font-size: 1.75rem;
+  }
+}
+
+/* telas baixas (notebooks pequenos, celular deitado) */
+@media (max-height: 560px) {
+  .avatar-section img {
+    width: clamp(70px, 24vh, 250px);
+    height: clamp(70px, 24vh, 250px);
+  }
+
+  .identity h1 {
+    font-size: 1.5rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .identity p {
+    font-size: 0.85rem;
+    line-height: 1.45;
+  }
+
+  .social {
+    font-size: 1.5rem;
+  }
+}
+
+/* telas muito baixas (celular deitado) */
+@media (max-height: 420px) {
+  .home {
+    gap: 0.4rem;
+  }
+
+  .actions {
+    margin-top: 0;
+  }
+
+  .btn {
+    padding: 0.45rem 1.25rem;
+  }
+
+  .social {
+    margin-top: 0.25rem;
   }
 }
