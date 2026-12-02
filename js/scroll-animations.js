@@ -18,20 +18,33 @@ document.querySelectorAll('.fade-in').forEach(el => {
   observer.observe(el);
 });
 
-const timeline = document.querySelector('.timeline-line');
+// Barra roxa da TimeLine: preenche conforme o scroll avança pela seção
+const timelineLine = document.querySelector('.timeline-line');
 
-if (timeline) {
-  const timelineObserver = new IntersectionObserver(
-    ([entry]) => {
-      if (entry.isIntersecting) {
-        timeline.classList.add('grow');
-        timelineObserver.disconnect();
-      }
-    },
-    {
-      threshold: 0.3
+if (timelineLine) {
+  const timeline = timelineLine.parentElement;
+  let ticking = false;
+
+  const updateTimeline = () => {
+    const rect = timeline.getBoundingClientRect();
+    // ponto de referência: 60% da altura da tela
+    const anchor = window.innerHeight * 0.6;
+    const progress = Math.min(Math.max((anchor - rect.top) / rect.height, 0), 1);
+
+    timelineLine.style.setProperty('--progress', progress.toFixed(4));
+    ticking = false;
+  };
+
+  const requestUpdate = () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(updateTimeline);
     }
-  );
+  };
 
-  timelineObserver.observe(timeline.parentElement);
+  window.addEventListener('scroll', requestUpdate, { passive: true });
+  window.addEventListener('resize', requestUpdate);
+  // textos traduzidos mudam a altura da timeline
+  window.addEventListener('languageChanged', requestUpdate);
+  updateTimeline();
 }
