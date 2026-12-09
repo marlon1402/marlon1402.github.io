@@ -48,26 +48,30 @@ function initMobileMenu() {
     toggle.replaceWith(toggle.cloneNode(true));
     const newToggle = document.getElementById('menuToggle');
 
+    newToggle.setAttribute('aria-expanded', 'false');
+
+    // abre/fecha o menu e troca o ícone (hambúrguer <-> X)
+    function setMenuOpen(open) {
+        menu.classList.toggle('open', open);
+        newToggle.classList.toggle('active', open);
+        newToggle.setAttribute('aria-expanded', String(open));
+        document.body.classList.toggle('menu-open', open);
+    }
+
     newToggle.addEventListener('click', (e) => {
         e.stopPropagation();
-
-        menu.classList.toggle('open');
-        document.body.classList.toggle('menu-open');
+        setMenuOpen(!menu.classList.contains('open'));
     });
 
     document.addEventListener('click', (e) => {
         if (!menu.contains(e.target) && !newToggle.contains(e.target)) {
-            menu.classList.remove('open');
-            document.body.classList.remove('menu-open');
+            setMenuOpen(false);
         }
     });
 
     // fechar ao clicar em link
     menu.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', () => {
-            menu.classList.remove('open');
-            document.body.classList.remove('menu-open');
-        });
+        link.addEventListener('click', () => setMenuOpen(false));
     });
 }
 

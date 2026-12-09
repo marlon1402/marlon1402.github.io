@@ -1,6 +1,26 @@
-/* remove a margem padrão do navegador, que somava 16px à altura e gerava rolagem */
+/* home sem rolagem vertical.
+   No mobile, o min-height: 100vh do base.css usa a altura com a barra do navegador
+   escondida, então o body ficava mais alto que a tela visível e gerava rolagem. */
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
 body {
   margin: 0;
+  min-height: 0;
+}
+
+/* margens padrão do h1/p também somavam altura */
+.identity h1,
+.identity p {
+  margin-top: 0;
+}
+
+.identity p {
+  margin-bottom: 0;
 }
 
 /* tamanhos acompanham a altura da tela para tudo caber sem rolagem */
