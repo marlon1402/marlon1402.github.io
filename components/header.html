@@ -14,81 +14,83 @@
          No desktop os wrappers .menu-* usam display: contents, então a barra continua igual.
          No mobile eles viram as seções do menu lateral. -->
     <div class="header-controls" id="headerControls">
+        <div class="menu-scroll">
 
-        <!-- Navegação -->
-        <div class="menu-section menu-nav">
-            <span class="menu-label" data-i18n="menuNavigation"></span>
+            <!-- Navegação -->
+            <div class="menu-section menu-nav">
+                <span class="menu-label" data-i18n="menuNavigation"></span>
 
-            <a href="/links/" class="header-links" data-umami-event="nav-links">
-                <span class="menu-icon"><i class="fa-solid fa-link"></i></span>
-                <span class="menu-link-text">
-                    <span class="menu-desktop-text" data-i18n="navLinks"></span>
-                    <span class="menu-link-title">Links</span>
-                    <small class="menu-link-desc" data-i18n="menuLinksDesc"></small>
-                </span>
-                <i class="fa-solid fa-arrow-right menu-link-arrow"></i>
-            </a>
-        </div>
+                <a href="/links/" class="header-links" data-umami-event="nav-links">
+                    <span class="menu-icon"><i class="fa-solid fa-link"></i></span>
+                    <span class="menu-link-text">
+                        <span class="menu-desktop-text" data-i18n="navLinks"></span>
+                        <span class="menu-link-title">Links</span>
+                        <small class="menu-link-desc" data-i18n="menuLinksDesc"></small>
+                    </span>
+                    <i class="fa-solid fa-arrow-right menu-link-arrow"></i>
+                </a>
+            </div>
 
-        <!-- Preferências -->
-        <div class="menu-section menu-prefs">
-            <span class="menu-label" data-i18n="menuPreferences"></span>
+            <!-- Preferências -->
+            <div class="menu-section menu-prefs">
+                <span class="menu-label" data-i18n="menuPreferences"></span>
 
-            <div class="menu-card">
-                <!-- Idioma -->
-                <div class="menu-row menu-row-lang">
-                    <span class="menu-row-title" data-i18n="menuLanguage"></span>
+                <div class="menu-card">
+                    <!-- Idioma -->
+                    <div class="menu-row menu-row-lang">
+                        <span class="menu-row-title" data-i18n="menuLanguage"></span>
 
-                    <div class="lang-wrapper" id="langWrapper">
-                        <button class="lang-btn" id="langBtn" aria-haspopup="listbox" aria-expanded="false"
-                            data-i18n-attr="aria-label:ariaSelectLanguage">
+                        <div class="lang-wrapper" id="langWrapper">
+                            <button class="lang-btn" id="langBtn" aria-haspopup="listbox" aria-expanded="false"
+                                data-i18n-attr="aria-label:ariaSelectLanguage">
 
-                            <span class="lang-flag" id="activeLangFlag">🇧🇷</span>
-                            <span class="lang-code" id="activeLangCode">PT</span>
-                            <i class="fa-solid fa-chevron-down lang-chevron"></i>
-                        </button>
+                                <span class="lang-flag" id="activeLangFlag">🇧🇷</span>
+                                <span class="lang-code" id="activeLangCode">PT</span>
+                                <i class="fa-solid fa-chevron-down lang-chevron"></i>
+                            </button>
 
-                        <div class="lang-dropdown" id="langDropdown" role="listbox">
-                            <button class="lang-option active" data-lang="PT">🇧🇷 Português</button>
-                            <button class="lang-option" data-lang="EN">🇺🇸 English</button>
-                            <button class="lang-option" data-lang="ES">🇪🇸 Español</button>
+                            <div class="lang-dropdown" id="langDropdown" role="listbox">
+                                <button class="lang-option active" data-lang="PT">🇧🇷 Português</button>
+                                <button class="lang-option" data-lang="EN">🇺🇸 English</button>
+                                <button class="lang-option" data-lang="ES">🇪🇸 Español</button>
+                            </div>
                         </div>
                     </div>
-                </div>
 
-                <!-- Tema -->
-                <div class="menu-row menu-row-theme">
-                    <span class="menu-row-title" data-i18n="menuTheme"></span>
+                    <!-- Tema -->
+                    <div class="menu-row menu-row-theme">
+                        <span class="menu-row-title" data-i18n="menuTheme"></span>
 
-                    <button class="theme-switch" id="themeSwitch" role="switch"
-                        data-i18n-attr="aria-label:ariaToggleTheme">
-                        <span class="switch-knob">
-                            <svg id="themeIcon" viewBox="0 0 24 24"></svg>
-                        </span>
-                    </button>
+                        <button class="theme-switch" id="themeSwitch" role="switch"
+                            data-i18n-attr="aria-label:ariaToggleTheme">
+                            <span class="switch-knob">
+                                <svg id="themeIcon" viewBox="0 0 24 24"></svg>
+                            </span>
+                        </button>
+                    </div>
                 </div>
             </div>
-        </div>
 
-        <div class="header-divider"></div>
+            <div class="header-divider"></div>
 
-        <!-- Rodapé do menu (só mobile) -->
-        <div class="menu-footer">
-            <div class="menu-social">
-                <a href="https://github.com/marlon1402" target="_blank"
-                    data-umami-event="menu-social-github" data-i18n-attr="aria-label:ariaGithub">
-                    <i class="fa-brands fa-github"></i>
-                </a>
-                <a href="https://www.linkedin.com/in/marlonsamuel1402/" target="_blank"
-                    data-umami-event="menu-social-linkedin" data-i18n-attr="aria-label:ariaLinkedin">
-                    <i class="fa-brands fa-linkedin"></i>
-                </a>
-                <a href="mailto:marlonsamuel.dev@gmail.com" target="_blank"
-                    data-umami-event="menu-social-email" data-i18n-attr="aria-label:ariaEmail">
-                    <i class="fa-solid fa-envelope"></i>
-                </a>
+            <!-- Rodapé do menu (só mobile) -->
+            <div class="menu-footer">
+                <div class="menu-social">
+                    <a href="https://github.com/marlon1402" target="_blank"
+                        data-umami-event="menu-social-github" data-i18n-attr="aria-label:ariaGithub">
+                        <i class="fa-brands fa-github"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/marlonsamuel1402/" target="_blank"
+                        data-umami-event="menu-social-linkedin" data-i18n-attr="aria-label:ariaLinkedin">
+                        <i class="fa-brands fa-linkedin"></i>
+                    </a>
+                    <a href="mailto:marlonsamuel.dev@gmail.com" target="_blank"
+                        data-umami-event="menu-social-email" data-i18n-attr="aria-label:ariaEmail">
+                        <i class="fa-solid fa-envelope"></i>
+                    </a>
+                </div>
+                <span class="menu-signature" data-i18n="navHome"></span>
             </div>
-            <span class="menu-signature" data-i18n="navHome"></span>
         </div>
     </div>
 

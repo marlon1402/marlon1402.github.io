@@ -2,13 +2,6 @@ body {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   background-color: var(--bg-main);
 
-  background-image: radial-gradient(
-    var(--dot-color) 1px,
-    transparent 1px
-  );
-
-  background-size: 28px 28px;
-
   color: var(--text-main);
   min-height: 100vh;
   transition: background-color var(--transition), color var(--transition);
@@ -23,4 +16,91 @@ a {
 p {
   color: var(--text-secondary);
   line-height: 1.6;
+}
+
+/* ===== FUNDO PONTILHADO + BOLHA DE LUZ ===== */
+
+/* pontilhado fixo na tela (fica parado enquanto o conteúdo rola,
+   assim os pontos da bolha sempre coincidem com os do fundo) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background: radial-gradient(var(--dot-color) 1px, transparent 1px) 0 0 / 28px 28px;
+}
+
+/* Uma única bolha invisível passeia pela tela e acende os pontos por onde passa.
+   .bg-bubble é a bolha (máscara circular) e se move com transform;
+   .bg-bubble-dots são os pontos claros e fazem o movimento contrário,
+   então ficam alinhados com o pontilhado do fundo.
+   Só transform é animado: roda na GPU, sem redesenhar a tela a cada quadro. */
+.bg-bubble {
+  --bubble: 440px;
+  --bubble-time: 26s;
+
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  width: var(--bubble);
+  height: var(--bubble);
+
+  -webkit-mask-image: radial-gradient(circle closest-side, #000 0%, rgba(0, 0, 0, 0.7) 50%, transparent 100%);
+  mask-image: radial-gradient(circle closest-side, #000 0%, rgba(0, 0, 0, 0.7) 50%, transparent 100%);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+
+  animation: bg-bubble-move var(--bubble-time) ease-in-out infinite;
+  will-change: transform;
+}
+
+.bg-bubble-dots {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100lvh;
+
+  background: radial-gradient(var(--dot-lit) 1.5px, transparent 1.75px) 0 0 / 28px 28px;
+
+  animation: bg-bubble-counter var(--bubble-time) ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (max-width: 768px) {
+  .bg-bubble {
+    --bubble: 280px;
+  }
+}
+
+/* Trajeto em frações do espaço livre (tela - bolha): 0 e 1 encostam na borda,
+   então a bolha nunca sai da tela. svh = altura visível no celular. */
+@keyframes bg-bubble-move {
+  0%, 100% { transform: translate(calc((100vw - var(--bubble)) * 0.85), calc((100svh - var(--bubble)) * 0.1)); }
+  20%      { transform: translate(calc((100vw - var(--bubble)) * 0.1),  calc((100svh - var(--bubble)) * 0.35)); }
+  40%      { transform: translate(calc((100vw - var(--bubble)) * 0.9),  calc((100svh - var(--bubble)) * 0.6)); }
+  60%      { transform: translate(calc((100vw - var(--bubble)) * 0.15), calc((100svh - var(--bubble)) * 0.9)); }
+  80%      { transform: translate(calc((100vw - var(--bubble)) * 0.6),  calc((100svh - var(--bubble)) * 0.45)); }
+}
+
+@keyframes bg-bubble-counter {
+  0%, 100% { transform: translate(calc((100vw - var(--bubble)) * -0.85), calc((100svh - var(--bubble)) * -0.1)); }
+  20%      { transform: translate(calc((100vw - var(--bubble)) * -0.1),  calc((100svh - var(--bubble)) * -0.35)); }
+  40%      { transform: translate(calc((100vw - var(--bubble)) * -0.9),  calc((100svh - var(--bubble)) * -0.6)); }
+  60%      { transform: translate(calc((100vw - var(--bubble)) * -0.15), calc((100svh - var(--bubble)) * -0.9)); }
+  80%      { transform: translate(calc((100vw - var(--bubble)) * -0.6),  calc((100svh - var(--bubble)) * -0.45)); }
+}
+
+/* quem prefere menos movimento vê a bolha parada no canto */
+@media (prefers-reduced-motion: reduce) {
+  .bg-bubble,
+  .bg-bubble-dots {
+    animation: none;
+  }
 }
