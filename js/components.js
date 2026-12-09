@@ -73,6 +73,19 @@ function initMobileMenu() {
     menu.querySelectorAll('a').forEach(link => {
         link.addEventListener('click', () => setMenuOpen(false));
     });
+
+    // fechar com Esc
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && menu.classList.contains('open')) {
+            setMenuOpen(false);
+            newToggle.focus();
+        }
+    });
+
+    // fechar ao passar para o layout desktop (evita a página ficar travada)
+    window.matchMedia('(min-width: 769px)').addEventListener('change', (e) => {
+        if (e.matches) setMenuOpen(false);
+    });
 }
 
 /* ========================= */
