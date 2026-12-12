@@ -16,7 +16,6 @@
     <link rel="stylesheet" href="/css/base.css">
     <link rel="stylesheet" href="/css/layout.css">
     <link rel="stylesheet" href="/css/pages/about.css">
-    <link rel="stylesheet" href="/css/animations.css">
     <script defer src="https://cloud.umami.is/script.js"
         data-website-id="1ac6eaee-8a1a-48ba-b2e2-99d903032dd6"></script>
 </head>
@@ -25,127 +24,285 @@
     <div class="bg-bubble" aria-hidden="true"><div class="bg-bubble-dots"></div></div>
 
     <div id="header"></div>
+
     <main class="about-page">
+
+        <!-- APRESENTAÇÃO -->
         <section class="about-hero">
             <div class="hero-avatar">
-                <img src="/assets/images/Marlon.jpeg" data-i18n-attr="alt:aboutAvatarAlt">
+                <img src="/assets/images/Marlon.jpeg" width="855" height="855" alt=""
+                    data-i18n-attr="alt:aboutAvatarAlt">
             </div>
 
-            <h1 data-i18n="heroTitle"></h1>
-            <span class="hero-role" data-i18n="aboutRole"></span>
+            <h1 data-i18n="heroTitle">Marlon Samuel</h1>
+            <p class="hero-role" data-i18n="aboutRole">Desenvolvedor Full Stack · Flutter & Java</p>
 
-            <p class="hero-text" data-i18n="aboutHeroText"></p>
+            <p class="hero-intro" data-i18n="aboutIntro">Sou daquelas pessoas que abrem as coisas para ver como funcionam. Primeiro foram os jogos, depois os sistemas e hoje são os produtos que ajudo a construir. Escrevo código para transformar ideias em algo que as pessoas realmente usem, e aprendo muito no caminho.</p>
 
-            <div class="hero-socials">
-                <a ... data-i18n-attr="aria-label:ariaGithub"></a>
-                <a ... data-i18n-attr="aria-label:ariaLinkedin"></a>
-                <a ... data-i18n-attr="aria-label:ariaEmail"></a>
+            <ul class="hero-chips">
+                <li><i class="fa-solid fa-briefcase" aria-hidden="true"></i><span data-i18n="aboutChipWork">Full Stack na Waterfy</span></li>
+                <li><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span data-i18n="aboutChipSchool">Técnico pelo COTIL/UNICAMP</span></li>
+                <li><i class="fa-solid fa-trophy" aria-hidden="true"></i><span data-i18n="aboutChipAward">Vencedor da IV FECITEC</span></li>
+            </ul>
+
+            <div class="about-actions">
+                <a class="about-btn primary" href="/assets/cv/marlon-samuel-cv-br.pdf" target="_blank" rel="noopener"
+                    data-i18n-attr="href:cvHref" data-umami-event="sobre-curriculo">
+                    <i class="fa-solid fa-file-lines" aria-hidden="true"></i><span data-i18n="linksCv">Currículo</span>
+                </a>
+                <a class="about-btn" href="/projetos/" data-umami-event="sobre-projetos">
+                    <i class="fa-solid fa-code" aria-hidden="true"></i><span data-i18n="btnProjects">Ver Projetos</span>
+                </a>
+            </div>
+
+            <div class="about-socials">
+                <a href="https://github.com/marlon1402" target="_blank" rel="noopener" aria-label="Github"
+                    data-i18n-attr="aria-label:ariaGithub" data-umami-event="social-github">
+                    <i class="fa-brands fa-github" aria-hidden="true"></i></a>
+                <a href="https://www.linkedin.com/in/marlonsamuel1402/" target="_blank" rel="noopener" aria-label="Linkedin"
+                    data-i18n-attr="aria-label:ariaLinkedin" data-umami-event="social-linkedin">
+                    <i class="fa-brands fa-linkedin" aria-hidden="true"></i></a>
+                <a href="mailto:marlonsamuel.dev@gmail.com" data-mailto="marlonsamuel.dev@gmail.com" aria-label="Email"
+                    data-i18n-attr="aria-label:ariaEmail" data-umami-event="social-email">
+                    <i class="fa-solid fa-envelope" aria-hidden="true"></i></a>
             </div>
         </section>
 
-        <div class="section-divider">
-            <span></span>
-            <span></span>
-            <span></span>
-        </div>
+        <!-- MINHA HISTÓRIA -->
+        <section class="about-section about-story fade-in">
+            <h2 class="section-title" data-i18n="aboutStoryTitle">Minha história</h2>
+            <div class="title-divider" aria-hidden="true"></div>
+            <p data-i18n="aboutStory1">Tudo começou com os jogos. Mais do que jogar, eu queria entender o que acontecia por trás da tela: fuçava arquivos, mudava o que dava para mudar e quebrava muita coisa no processo. Sem perceber, estava aprendendo do jeito que aprendo até hoje: testando, errando e tentando de novo.</p>
+            <p data-i18n="aboutStory2">Em 2022, essa curiosidade ganhou método no curso técnico do COTIL/UNICAMP. Ali descobri que programar é, antes de tudo, entender problemas e pessoas. Desde então venho transformando essa base em profissão, e cada projeto novo vira uma desculpa para aprender algo que eu ainda não sei.</p>
+        </section>
 
-
-        <section class="about-timeline fade-in">
-            <h2 class="section-title" data-i18n="aboutHistoryTitle"></h2>
+        <!-- TRAJETÓRIA -->
+        <section class="about-section about-journey">
+            <h2 class="section-title fade-in" data-i18n="aboutJourneyTitle">Trajetória</h2>
+            <div class="title-divider" aria-hidden="true"></div>
 
             <div class="timeline">
-                <div class="timeline-line"></div>
+                <div class="timeline-line" aria-hidden="true"></div>
+                <ol class="timeline-list">
 
-                <div class="timeline-item left fade-in fade-delay-1">
-                    <h3 data-i18n="timeline1Title"></h3>
-                    <p data-i18n="timeline1Text"></p>
+                    <li class="timeline-item fade-in">
+                        <span class="timeline-dot" aria-hidden="true"><i class="fa-solid fa-graduation-cap"></i></span>
+                        <div class="timeline-card">
+                            <p class="timeline-meta"><span data-i18n="journeySchoolPeriod">2022 – 2025</span><span class="timeline-type" data-i18n="journeySchoolType">Formação</span></p>
+                            <h3 data-i18n="journeySchoolTitle">Técnico em Desenvolvimento de Sistemas</h3>
+                            <p class="timeline-org">COTIL · UNICAMP</p>
+                            <p data-i18n="journeySchoolText">Curso técnico integrado ao ensino médio, com foco em orientação a objetos e APIs. Foram quatro anos entre lógica, bancos de dados, projetos em equipe e muita prática, incluindo o NextMind, vencedor da IV FECITEC.</p>
+                        </div>
+                    </li>
+
+                    <li class="timeline-item fade-in">
+                        <span class="timeline-dot" aria-hidden="true"><i class="fa-solid fa-headset"></i></span>
+                        <div class="timeline-card">
+                            <p class="timeline-meta"><span data-i18n="journeyInternPeriod">Jan – Mar 2024</span><span class="timeline-type" data-i18n="journeyInternType">Estágio</span></p>
+                            <h3 data-i18n="journeyInternTitle">Suporte Técnico</h3>
+                            <p class="timeline-org">Alfa Networks</p>
+                            <p data-i18n="journeyInternText">Meu primeiro contato com o mercado: atendimento a usuários, instalação e configuração de sistemas e muito problema resolvido na prática, em hardware e software.</p>
+                        </div>
+                    </li>
+
+                    <li class="timeline-item fade-in">
+                        <span class="timeline-dot" aria-hidden="true"><i class="fa-solid fa-chalkboard-user"></i></span>
+                        <div class="timeline-card">
+                            <p class="timeline-meta"><span data-i18n="journeyMonitorPeriod">Nov 2024 – Dez 2025</span><span class="timeline-type" data-i18n="journeyMonitorType">Monitoria</span></p>
+                            <h3 data-i18n="journeyMonitorTitle">Monitor de Desenvolvimento de Sistemas</h3>
+                            <p class="timeline-org">COTIL · UNICAMP</p>
+                            <p data-i18n="journeyMonitorText">Do outro lado da sala: orientei alunos em projetos e dúvidas de programação, ajudei a organizar as avaliações do curso e dei suporte à infraestrutura de TI da escola. Ensinar foi um dos jeitos mais rápidos de aprender.</p>
+                        </div>
+                    </li>
+
+                    <li class="timeline-item fade-in current">
+                        <span class="timeline-dot" aria-hidden="true"><i class="fa-solid fa-laptop-code"></i></span>
+                        <div class="timeline-card">
+                            <p class="timeline-meta"><span data-i18n="journeyWorkPeriod">Fev 2026 – hoje</span><span class="timeline-type" data-i18n="journeyWorkType">Trabalho</span></p>
+                            <h3 data-i18n="journeyWorkTitle">Desenvolvedor Full Stack</h3>
+                            <p class="timeline-org">Waterfy</p>
+                            <p data-i18n="journeyWorkText">Trabalho de ponta a ponta: interfaces em Flutter Web e Dart, APIs em Java e Spring Boot e dados em PostgreSQL. Sprints, pull requests e code review fazem parte do dia a dia.</p>
+                            <ul class="tag-list">
+                                <li>Flutter Web</li>
+                                <li>Dart</li>
+                                <li>Java</li>
+                                <li>Spring Boot</li>
+                                <li>Kotlin</li>
+                                <li>PostgreSQL</li>
+                                <li>Firebase</li>
+                                <li>Azure DevOps</li>
+                            </ul>
+                        </div>
+                    </li>
+
+                    <li class="timeline-item fade-in next">
+                        <span class="timeline-dot" aria-hidden="true"><i class="fa-solid fa-flag"></i></span>
+                        <div class="timeline-card">
+                            <p class="timeline-meta"><span data-i18n="journeyNextPeriod">Próximo capítulo</span><span class="timeline-type" data-i18n="journeyNextType">Objetivo</span></p>
+                            <h3 data-i18n="journeyNextTitle">Ciência da Computação</h3>
+                            <p data-i18n="journeyNextText">Quero ir mais fundo nos fundamentos que sustentam tudo isso. A graduação em Ciência da Computação é o próximo passo da trajetória.</p>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- COMPARTILHANDO O QUE APRENDO -->
+        <section class="about-section about-share">
+            <h2 class="section-title fade-in" data-i18n="aboutShareTitle">Compartilhando o que aprendo</h2>
+            <div class="title-divider" aria-hidden="true"></div>
+            <p class="section-intro fade-in" data-i18n="aboutShareIntro">Algumas das coisas que mais gostei de fazer aconteceram longe do editor de código: ensinando.</p>
+
+            <div class="card-grid three">
+                <article class="about-card fade-in">
+                    <span class="card-icon" aria-hidden="true"><i class="fa-solid fa-person-chalkboard"></i></span>
+                    <h3 data-i18n="share1Title">Oficinas</h3>
+                    <p data-i18n="share1Text">Criei e conduzi oficinas de programação, Git/GitHub, Figma e eletrônica para as turmas do curso.</p>
+                </article>
+                <article class="about-card fade-in">
+                    <span class="card-icon" aria-hidden="true"><i class="fa-solid fa-microchip"></i></span>
+                    <h3 data-i18n="share2Title">Eventos</h3>
+                    <p data-i18n="share2Text">Levei essas oficinas para eventos educacionais como a FECITEC e o Arduino Day.</p>
+                </article>
+                <article class="about-card fade-in">
+                    <span class="card-icon" aria-hidden="true"><i class="fa-solid fa-door-open"></i></span>
+                    <h3 data-i18n="share3Title">Portas abertas</h3>
+                    <p data-i18n="share3Text">Desenvolvi um projeto interativo para apresentar o curso de Desenvolvimento de Sistemas na feira COTIL de Portas Abertas (COPA).</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- FERRAMENTAS -->
+        <section class="about-section about-tools">
+            <h2 class="section-title fade-in" data-i18n="aboutToolsTitle">Ferramentas do dia a dia</h2>
+            <div class="title-divider" aria-hidden="true"></div>
+
+            <div class="tools-grid">
+                <div class="tools-group fade-in">
+                    <h3 data-i18n="toolsLanguages">Linguagens</h3>
+                    <ul class="tag-list">
+                        <li>Dart</li><li>Java</li><li>Kotlin</li><li>SQL</li><li>C#</li>
+                        <li>Python</li><li>JavaScript</li><li>PHP</li><li>C</li><li>C++</li>
+                    </ul>
                 </div>
-
-                <div class="timeline-item right fade-in fade-delay-2">
-                    <h3 data-i18n="timeline2Title"></h3>
-                    <p data-i18n="timeline2Text"></p>
+                <div class="tools-group fade-in">
+                    <h3 data-i18n="toolsFront">Front-end e mobile</h3>
+                    <ul class="tag-list">
+                        <li>Flutter</li><li>Flutter Web</li><li>HTML</li><li>CSS</li><li>Bootstrap</li>
+                    </ul>
                 </div>
-
-                <div class="timeline-item left fade-in fade-delay-3">
-                    <h3 data-i18n="timeline3Title"></h3>
-                    <p data-i18n="timeline3Text"></p>
+                <div class="tools-group fade-in">
+                    <h3 data-i18n="toolsBack">Back-end e dados</h3>
+                    <ul class="tag-list">
+                        <li>Spring Boot</li><li>PostgreSQL</li><li>MySQL</li><li>Firebase</li>
+                        <li>ADO.NET</li><li>JasperReports</li><li>GWT</li>
+                    </ul>
                 </div>
-
-                <div class="timeline-item right fade-in fade-delay-4">
-                    <h3 data-i18n="timeline4Title"></h3>
-                    <p data-i18n="timeline4Text"></p>
+                <div class="tools-group fade-in">
+                    <h3 data-i18n="toolsOther">Ferramentas</h3>
+                    <ul class="tag-list">
+                        <li>Git</li><li>GitHub</li><li>Azure DevOps</li><li>Google Cloud Storage</li>
+                        <li>Figma</li><li>Power BI</li>
+                    </ul>
                 </div>
-
-                <div class="timeline-item left fade-in fade-delay-5">
-                    <h3 data-i18n="timeline5Title"></h3>
-                    <p data-i18n="timeline5Text"></p>
+                <div class="tools-group spoken fade-in">
+                    <h3 data-i18n="toolsSpoken">Idiomas</h3>
+                    <ul class="tag-list">
+                        <li data-i18n="spokenPt">Português · nativo</li>
+                        <li data-i18n="spokenEn">Inglês · intermediário</li>
+                        <li data-i18n="spokenEs">Espanhol · intermediário</li>
+                        <li class="learning" data-i18n="spokenFr">Francês · aprendendo</li>
+                    </ul>
                 </div>
             </div>
         </section>
 
-        <div class="section-divider">
-            <span></span>
-            <span></span>
-            <span></span>
-        </div>
+        <!-- COMO EU PENSO -->
+        <section class="about-section about-mindset">
+            <h2 class="section-title fade-in" data-i18n="aboutMindsetTitle">Como eu penso</h2>
+            <div class="title-divider" aria-hidden="true"></div>
 
-
-        <section class="about-mindset fade-in">
-            <h2 class="section-title" data-i18n="aboutMindsetTitle"></h2>
-
-            <div class="mindset-grid">
-                <div class="mindset-card fade-in fade-delay-1">
-                    <div class="card-icon">
-                        <i class="fa-solid fa-lightbulb"></i>
-                    </div>
-                    <h3 data-i18n="mindset1Title"></h3>
-                    <p data-i18n="mindset1Text"></p>
-                </div>
-
-                <div class="mindset-card fade-in fade-delay-2">
-                    <div class="card-icon">
-                        <i class="fa-solid fa-layer-group"></i>
-                    </div>
-                    <h3 data-i18n="mindset2Title"></h3>
-                    <p data-i18n="mindset2Text"></p>
-                </div>
-
-                <div class="mindset-card fade-in fade-delay-3">
-                    <div class="card-icon">
-                        <i class="fa-solid fa-rocket"></i>
-                    </div>
-                    <h3 data-i18n="mindset3Title"></h3>
-                    <p data-i18n="mindset3Text"></p>
-                </div>
+            <div class="card-grid three">
+                <article class="about-card fade-in">
+                    <span class="card-icon" aria-hidden="true"><i class="fa-solid fa-lightbulb"></i></span>
+                    <h3 data-i18n="mindset1Title">Entender antes de codar</h3>
+                    <p data-i18n="mindset1Text">Antes da primeira linha, quero saber qual problema estou resolvendo e para quem.</p>
+                </article>
+                <article class="about-card fade-in">
+                    <span class="card-icon" aria-hidden="true"><i class="fa-solid fa-layer-group"></i></span>
+                    <h3 data-i18n="mindset2Title">Código é para pessoas</h3>
+                    <p data-i18n="mindset2Text">Organização, padrões e nomes claros: escrevo pensando em quem vai ler e manter depois, inclusive eu.</p>
+                </article>
+                <article class="about-card fade-in">
+                    <span class="card-icon" aria-hidden="true"><i class="fa-solid fa-rocket"></i></span>
+                    <h3 data-i18n="mindset3Title">Cada projeto ensina</h3>
+                    <p data-i18n="mindset3Text">Todo projeto termina com algo que eu não sabia quando comecei. É assim que eu evoluo.</p>
+                </article>
             </div>
         </section>
 
-        <div class="section-divider">
-            <span></span>
-            <span></span>
-            <span></span>
-        </div>
+        <!-- FORA DO CÓDIGO -->
+        <section class="about-section about-off">
+            <h2 class="section-title fade-in" data-i18n="aboutOffTitle">Fora do código</h2>
+            <div class="title-divider" aria-hidden="true"></div>
 
-
-        <section class="text">
-            <p class="hero-text" data-i18n="aboutFinalText"></p>
+            <div class="card-grid off-grid">
+                <article class="off-card fade-in">
+                    <span class="card-icon" aria-hidden="true"><i class="fa-solid fa-book-open"></i></span>
+                    <h3 data-i18n="off1Title">Leitura</h3>
+                    <p data-i18n="off1Text">Um bom livro é o meu jeito favorito de desligar. Tanto que criei um app só para isso.</p>
+                </article>
+                <article class="off-card fade-in">
+                    <span class="card-icon" aria-hidden="true"><i class="fa-solid fa-film"></i></span>
+                    <h3 data-i18n="off2Title">Filmes</h3>
+                    <p data-i18n="off2Text">Histórias bem contadas me inspiram tanto quanto código bem escrito.</p>
+                </article>
+                <article class="off-card fade-in">
+                    <span class="card-icon" aria-hidden="true"><i class="fa-solid fa-gamepad"></i></span>
+                    <h3 data-i18n="off3Title">Jogos</h3>
+                    <p data-i18n="off3Text">Foram eles que me trouxeram até aqui. Hoje, além de jogar, reparo em como foram feitos.</p>
+                </article>
+                <article class="off-card fade-in">
+                    <span class="card-icon" aria-hidden="true"><i class="fa-solid fa-headphones"></i></span>
+                    <h3 data-i18n="off4Title">Música</h3>
+                    <p data-i18n="off4Text">Trilha sonora obrigatória de qualquer sessão de código.</p>
+                </article>
+                <article class="off-card fade-in">
+                    <span class="card-icon" aria-hidden="true"><i class="fa-solid fa-palette"></i></span>
+                    <h3 data-i18n="off5Title">Arte</h3>
+                    <p data-i18n="off5Text">Cores, formas e composição: o lado criativo que aparece em cada interface que desenho.</p>
+                </article>
+                <article class="off-card fade-in">
+                    <span class="card-icon" aria-hidden="true"><i class="fa-solid fa-person-running"></i></span>
+                    <h3 data-i18n="off6Title">Esportes</h3>
+                    <p data-i18n="off6Text">Para equilibrar as horas na frente da tela e manter a cabeça leve.</p>
+                </article>
+            </div>
         </section>
 
-        <section class="about-footer">
-            <div class="hero-socials">
-                <a href="https://github.com/marlon1402" target="_blank" aria-label="Github"
-                    data-umami-event="social-github"><i class="fa-brands fa-github"></i></a>
-                <a href="https://www.linkedin.com/in/marlonsamuel1402/" target="_blank" aria-label="Linkedin"
-                    data-umami-event="social-linkedin"><i class="fa-brands fa-linkedin"></i></a>
-                <a href="mailto:marlonsamuel.dev@gmail.com?subject=Contato%20pelo%20portf%C3%B3lio&amp;body=Ol%C3%A1%2C%20Marlon!%20Tudo%20bem%3F%0D%0A%0D%0AEncontrei%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20sobre%3A%0D%0A%0D%0A" data-mailto="marlonsamuel.dev@gmail.com" aria-label="Email"
-                    data-umami-event="social-email"><i class="fa-solid fa-envelope"></i></a>
+        <!-- FECHAMENTO -->
+        <section class="about-section about-close fade-in">
+            <h2 class="section-title" data-i18n="aboutCloseTitle">Bora construir algo juntos?</h2>
+            <div class="title-divider" aria-hidden="true"></div>
+            <p data-i18n="aboutCloseText">Se você tem uma ideia, uma oportunidade ou só quer trocar uma ideia sobre tecnologia, meu e-mail está sempre aberto.</p>
+
+            <div class="about-actions">
+                <a class="about-btn primary" href="mailto:marlonsamuel.dev@gmail.com"
+                    data-mailto="marlonsamuel.dev@gmail.com" data-umami-event="sobre-contato">
+                    <i class="fa-solid fa-envelope" aria-hidden="true"></i><span data-i18n="aboutContactBtn">Fale comigo</span>
+                </a>
+                <a class="about-btn" href="/assets/cv/marlon-samuel-cv-br.pdf" target="_blank" rel="noopener"
+                    data-i18n-attr="href:cvHref" data-umami-event="sobre-curriculo-final">
+                    <i class="fa-solid fa-file-lines" aria-hidden="true"></i><span data-i18n="linksCv">Currículo</span>
+                </a>
             </div>
         </section>
     </main>
+
+    <script src="/js/lang.js"></script>
+    <script src="/js/components.js"></script>
+    <script src="/js/theme.js"></script>
+    <script src="/js/scroll-animations.js"></script>
 </body>
-<script src="/js/components.js"></script>
-<script src="/js/scroll-animations.js"></script>
-<script src="/js/theme.js" defer></script>
-<script src="/js/lang.js" defer></script>
 
 </html>

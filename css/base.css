@@ -50,8 +50,8 @@ body::before {
   width: var(--bubble);
   height: var(--bubble);
 
-  -webkit-mask-image: radial-gradient(circle closest-side, #000 0%, rgba(0, 0, 0, 0.7) 50%, transparent 100%);
-  mask-image: radial-gradient(circle closest-side, #000 0%, rgba(0, 0, 0, 0.7) 50%, transparent 100%);
+  -webkit-mask-image: radial-gradient(circle closest-side, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.45) 45%, transparent 100%);
+  mask-image: radial-gradient(circle closest-side, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.45) 45%, transparent 100%);
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
 
@@ -67,7 +67,7 @@ body::before {
   height: 100vh;
   height: 100lvh;
 
-  background: radial-gradient(var(--dot-lit) 1.5px, transparent 1.75px) 0 0 / 28px 28px;
+  background: radial-gradient(var(--dot-lit) 1.25px, transparent 1.5px) 0 0 / 28px 28px;
 
   animation: bg-bubble-counter var(--bubble-time) ease-in-out infinite;
   will-change: transform;

@@ -1,17 +1,38 @@
-/* PROFILE */
+/* =========================================================
+   PÁGINA SOBRE
+   ========================================================= */
+
+/* cor de destaque: lilás no escuro, roxo forte no claro (contraste) */
+.about-page {
+    --accent: var(--purple-soft);
+    --card-border: rgba(124, 58, 237, 0.3);
+    --tag-bg: rgba(124, 58, 237, 0.1);
+    padding: 0 20px 24px;
+}
+
+[data-theme="light"] .about-page {
+    --accent: var(--purple-main);
+    --card-border: rgba(124, 58, 237, 0.22);
+    --tag-bg: rgba(124, 58, 237, 0.07);
+}
+
+
+/* ---------- APRESENTAÇÃO ---------- */
 
 .about-hero {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 112px 0 8px;
     text-align: center;
-    padding: 120px 20px 80px;
 }
 
 .hero-avatar {
-    width: 250px;
-    height: 250px;
-    margin: 0 auto 24px;
-    border-radius: 50%;
-    border: 2px solid var(--purple-main);
+    width: 200px;
+    height: 200px;
+    margin: 0 auto 20px;
     padding: 4px;
+    border: 2px solid var(--purple-main);
+    border-radius: 50%;
 }
 
 .hero-avatar img {
@@ -27,70 +48,184 @@
 }
 
 .hero-role {
-    display: block;
     margin-top: 6px;
+    color: var(--accent);
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.hero-intro {
+    max-width: 560px;
+    margin: 20px auto 0;
     color: var(--text-secondary);
-    font-size: 0.95rem;
+    font-size: 1rem;
+    line-height: 1.75;
 }
 
-.hero-text {
-    max-width: 520px;
-    margin: 24px auto 32px;
-    font-size: 0.95rem;
-    line-height: 1.6;
+.hero-chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
 }
 
-.hero-socials {
+.hero-chips li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    background: var(--tag-bg);
+    font-size: 0.85rem;
+}
+
+.hero-chips i {
+    color: var(--accent);
+}
+
+
+/* ---------- BOTÕES E REDES ---------- */
+
+/* colunas iguais: os dois botões têm a largura do maior texto */
+.about-actions {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 12px;
+    width: max-content;
+    max-width: 100%;
+    margin: 28px auto 0;
+}
+
+.about-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0.65rem 1.5rem;
+    border: 1px solid var(--purple-main);
+    border-radius: var(--radius);
+    font-size: 0.9rem;
+    white-space: nowrap;
+    transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+
+.about-btn.primary {
+    background: var(--purple-main);
+    color: #fff;
+}
+
+.about-btn:focus-visible,
+.about-socials a:focus-visible {
+    outline: 2px solid var(--purple-soft);
+    outline-offset: 3px;
+}
+
+.about-socials {
     display: flex;
     justify-content: center;
-    gap: 1.5rem;
-    margin-top: 2rem;
-    font-size: 2rem;
+    gap: 8px;
+    margin-top: 16px;
+    font-size: 1.6rem;
 }
 
-
-.hero-socials a:hover {
-    color: var(--purple-soft);
-}
-
-
-/* SEPARAÇÃO DE SESSÃO */
-
-.section-divider {
-    display: flex;
+.about-socials a {
+    display: inline-flex;
+    align-items: center;
     justify-content: center;
-    gap: 10px;
-    margin: 80px 0;
-}
-
-.section-divider span {
-    width: 6px;
-    height: 6px;
+    width: 48px;
+    height: 48px;
     border-radius: 50%;
-    background-color: var(--purple-soft);
-    opacity: 0.7;
+    transition: color var(--transition);
+}
+
+@media (hover: hover) {
+    .about-btn:hover {
+        background: rgba(124, 58, 237, 0.12);
+        transform: translateY(-2px);
+    }
+
+    .about-btn.primary:hover {
+        background: var(--purple-main);
+        box-shadow: 0 8px 24px rgba(124, 58, 237, 0.35);
+    }
+
+    .about-socials a:hover {
+        color: var(--purple-soft);
+    }
 }
 
 
-/* MINHA HISTÓRIA */
+/* ---------- SEÇÕES ---------- */
 
-.about-timeline {
-    padding: 80px 20px;
+.about-section {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding-top: 96px;
 }
 
 .section-title {
     text-align: center;
-    margin-bottom: 80px;
+    font-size: 1.6rem;
+    font-weight: 600;
 }
+
+/* detalhe simples sob o título: um traço curto e sólido */
+.title-divider {
+    width: 32px;
+    height: 3px;
+    margin: 14px auto 40px;
+    border-radius: 3px;
+    background: var(--purple-main);
+}
+
+.section-intro {
+    max-width: 560px;
+    margin: -16px auto 32px;
+    color: var(--text-secondary);
+    text-align: center;
+    line-height: 1.7;
+}
+
+
+/* ---------- MINHA HISTÓRIA ---------- */
+
+.about-story p {
+    max-width: 640px;
+    margin: 0 auto;
+    color: var(--text-secondary);
+    font-size: 1rem;
+    line-height: 1.85;
+}
+
+.about-story p + p {
+    margin-top: 20px;
+}
+
+/* letra capitular roxa no início da história */
+.about-story p:first-of-type::first-letter {
+    float: left;
+    margin: 6px 10px 0 0;
+    color: var(--purple-main);
+    font-size: 3.2rem;
+    font-weight: 700;
+    line-height: 0.8;
+}
+
+
+/* ---------- TRAJETÓRIA ---------- */
 
 .timeline {
     position: relative;
-    max-width: 900px;
-    margin: 80px auto;
-    padding: 0 20px;
+    max-width: 920px;
+    margin: 0 auto;
 }
 
-/* Trilho apagado + preenchimento roxo que acompanha o scroll (--progress: 0 → 1, via JS) */
+/* trilho apagado + preenchimento roxo que acompanha o scroll (--progress via JS) */
 .timeline-line {
     position: absolute;
     top: 0;
@@ -100,9 +235,8 @@
     transform: translateX(-50%);
     border-radius: 3px;
     background: rgba(124, 58, 237, 0.15);
-    /* suaviza as pontas da barra */
-    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
-    mask-image: linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 4%, #000 92%, transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 4%, #000 92%, transparent);
 }
 
 .timeline-line::after {
@@ -117,196 +251,447 @@
     transition: transform 0.15s linear;
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .timeline-line::after {
-        transform: scaleY(1);
-        transition: none;
+.timeline-list {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* itens alternam entre esquerda e direita da linha */
+.timeline-item {
+    position: relative;
+    width: calc(50% - 44px);
+}
+
+.timeline-item:nth-child(odd) {
+    margin-right: auto;
+}
+
+.timeline-item:nth-child(even) {
+    margin-left: auto;
+}
+
+.timeline-dot {
+    position: absolute;
+    top: 22px;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 2px solid var(--purple-main);
+    border-radius: 50%;
+    background: var(--bg-main);
+    color: var(--accent);
+    font-size: 0.95rem;
+}
+
+.timeline-item:nth-child(odd) .timeline-dot {
+    right: -64px;
+}
+
+.timeline-item:nth-child(even) .timeline-dot {
+    left: -64px;
+}
+
+.timeline-card {
+    padding: 22px 24px;
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    background: var(--bg-secondary);
+}
+
+.timeline-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    margin-bottom: 10px;
+    color: var(--accent);
+    font-family: "Courier New", monospace;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.timeline-type {
+    padding: 2px 10px;
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    font-family: inherit;
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.timeline-card h3 {
+    font-size: 1.1rem;
+    line-height: 1.35;
+}
+
+.timeline-org {
+    margin: 4px 0 12px;
+    color: var(--text-main);
+    font-size: 0.85rem;
+    font-weight: 600;
+    opacity: 0.7;
+}
+
+.timeline-card p:not(.timeline-meta):not(.timeline-org) {
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+    line-height: 1.7;
+}
+
+/* emprego atual: ponto aceso */
+.timeline-item.current .timeline-dot {
+    background: var(--purple-main);
+    color: #fff;
+    box-shadow: 0 0 0 6px rgba(124, 58, 237, 0.18);
+    animation: dotPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes dotPulse {
+    50% { box-shadow: 0 0 0 10px rgba(124, 58, 237, 0.06); }
+}
+
+/* próximo capítulo: ainda em rascunho */
+.timeline-item.next .timeline-card {
+    border-style: dashed;
+    background: transparent;
+}
+
+.timeline-item.next .timeline-dot {
+    border-style: dashed;
+}
+
+
+/* ---------- TAGS ---------- */
+
+.tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.timeline-card .tag-list {
+    margin-top: 14px;
+}
+
+.tag-list li {
+    padding: 4px 11px;
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    background: var(--tag-bg);
+    font-size: 0.78rem;
+}
+
+/* idioma em aprendizado: tracejado, como o "próximo capítulo" da timeline */
+.tag-list li.learning {
+    border-style: dashed;
+    background: transparent;
+}
+
+
+/* ---------- CARDS ---------- */
+
+.card-grid {
+    display: grid;
+    gap: 24px;
+}
+
+.card-grid.three {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.about-card {
+    padding: 28px 24px;
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    background: var(--bg-secondary);
+    text-align: center;
+    transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.card-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    margin-bottom: 16px;
+    border-radius: 16px;
+    background: var(--tag-bg);
+    color: var(--purple-main);
+    font-size: 1.5rem;
+}
+
+.about-card h3,
+.off-card h3 {
+    margin-bottom: 8px;
+    font-size: 1.05rem;
+}
+
+.about-card p,
+.off-card p {
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+    line-height: 1.65;
+}
+
+
+/* ---------- FERRAMENTAS ---------- */
+
+.tools-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.tools-group {
+    padding: 22px 24px;
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    background: var(--bg-secondary);
+}
+
+.tools-group.spoken {
+    grid-column: 1 / -1;
+}
+
+.tools-group h3 {
+    margin-bottom: 14px;
+    color: var(--accent);
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+
+/* ---------- FORA DO CÓDIGO ---------- */
+
+.off-grid {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.off-card {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 16px;
+    align-items: start;
+    padding: 22px;
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    background: var(--bg-secondary);
+    transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.off-card .card-icon {
+    grid-row: span 2;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    border-radius: 12px;
+    font-size: 1.1rem;
+}
+
+.off-card h3 {
+    margin: 2px 0 4px;
+}
+
+@media (hover: hover) {
+    .about-card:hover,
+    .off-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--purple-main);
+        box-shadow: 0 14px 28px rgba(124, 58, 237, 0.2);
     }
 }
 
 
-.timeline-item {
-  position: relative;
-  width: 45%;
-  padding: 24px 28px;
-  margin-bottom: 80px;
-  background: var(--card-bg);
-}
+/* ---------- FECHAMENTO ---------- */
 
-.timeline-item.left {
-  left: 0;
-  text-align: right;
-}
-
-.timeline-item.right {
-  left: 55%;
-  text-align: left;
-}
-
-.timeline-item h3 {
-  margin-bottom: 12px;
-  font-size: 1.1rem;
-  color: var(--text-primary);
-}
-
-.timeline-item p {
-  font-size: 0.95rem;
-  line-height: 1.6;
-  color: var(--text-secondary);
-}
-
-/* COMO EU PENSO */
-
-.about-mindset {
-    padding: 80px 20px;
-}
-
-.mindset-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 32px;
-    max-width: 1100px;
-    margin: 0 auto;
-}
-
-.mindset-card {
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid var(--purple-soft);
-    border-radius: 20px;
-    padding: 32px;
+.about-close {
+    padding-bottom: 72px;
     text-align: center;
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.mindset-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 16px 30px rgba(124, 58, 237, 0.25);
-}
-
-.card-icon {
-    font-size: 40px;
-    color: var(--purple-main);
-    margin-bottom: 16px;
+.about-close p {
+    max-width: 520px;
+    margin: 0 auto;
+    color: var(--text-secondary);
+    line-height: 1.7;
 }
 
 
-/* FOOTER */
-
-.about-footer {
-    padding: 60px 0;
-    opacity: 0.7;
-}
-
-
-/* RESPONSIVIDADE TABLET */
+/* =========================================================
+   RESPONSIVO
+   ========================================================= */
 
 @media (max-width: 1024px) {
-  .timeline {
-    max-width: 760px;
-  }
+    .card-grid.three,
+    .off-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
 
-  .timeline-item {
-    width: 46%;
-  }
-
-  .mindset-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+    .card-grid.three > :last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+    }
 }
-
-
-/* MOBILE */
 
 @media (max-width: 768px) {
+    .about-hero {
+        padding-top: 96px;
+    }
 
-  /* PROFILE */
-  .about-hero {
-    padding: 100px 20px 60px;
-  }
+    .hero-avatar {
+        width: 160px;
+        height: 160px;
+    }
 
-  .hero-avatar {
-    width: 180px;
-    height: 180px;
-  }
+    .about-section {
+        padding-top: 72px;
+    }
 
-  .hero-text {
-    font-size: 0.9rem;
-  }
+    .section-title {
+        font-size: 1.4rem;
+    }
 
-  /* TIMELINE */
-  .timeline {
-    margin: 60px auto;
-  }
+    /* timeline em uma coluna, com a linha à esquerda */
+    .timeline-line {
+        left: 20px;
+    }
 
-  .timeline-line {
-    left: 12px;
-    transform: none;
-  }
-  /* (o preenchimento roxo continua animando no mobile via ::after) */
+    .timeline-item,
+    .timeline-item:nth-child(odd),
+    .timeline-item:nth-child(even) {
+        width: auto;
+        margin: 0;
+        padding-left: 56px;
+    }
 
-  .timeline-item {
-    width: 100%;
-    left: 0 !important;
-    text-align: left;
-    padding: 20px 20px 20px 40px;
-    margin-bottom: 48px;
-  }
+    .timeline-item:nth-child(odd) .timeline-dot,
+    .timeline-item:nth-child(even) .timeline-dot {
+        left: 0;
+        right: auto;
+        top: 18px;
+    }
 
-  /* MINDSET */
-  .mindset-grid {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
+    .timeline-list {
+        gap: 28px;
+    }
+
+    .timeline-card {
+        padding: 18px 20px;
+    }
+
+    .card-grid.three,
+    .off-grid,
+    .tools-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .card-grid.three > :last-child:nth-child(odd) {
+        grid-column: auto;
+    }
+
+    /* cards de missão ficam horizontais e mais compactos */
+    .about-card {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: 16px;
+        padding: 20px;
+        text-align: left;
+    }
+
+    .about-card .card-icon {
+        grid-row: span 2;
+        width: 44px;
+        height: 44px;
+        margin: 0;
+        border-radius: 12px;
+        font-size: 1.1rem;
+    }
+
+    .about-card h3 {
+        margin: 2px 0 4px;
+    }
+}
+
+@media (max-width: 420px) {
+    .about-hero h1 {
+        font-size: 1.6rem;
+    }
+
+    .hero-intro,
+    .about-story p {
+        font-size: 0.95rem;
+    }
+
+    /* botões empilhados em telas muito estreitas */
+    .about-actions {
+        grid-auto-flow: row;
+        width: 100%;
+        max-width: 280px;
+    }
+
+    .timeline-card {
+        padding: 16px;
+    }
 }
 
 
-/* MOBILE PEQUENO */
+/* =========================================================
+   ANIMAÇÕES
+   ========================================================= */
 
-@media (max-width: 480px) {
-
-  .about-hero h1 {
-    font-size: 1.6rem;
-  }
-
-  .hero-role {
-    font-size: 0.85rem;
-  }
-
-  .section-divider {
-    margin: 60px 0;
-  }
-
-  .section-title {
-    margin-bottom: 60px;
-  }
-
-  .mindset-card {
-    padding: 24px;
-  }
-
-  .card-icon {
-    font-size: 32px;
-  }
-}
-
-
-/* ANIMAÇÔES */
-
-/* ANIMAÇÃO BASE */
 .fade-in {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.8s ease, transform 0.8s ease;
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
 }
 
 .fade-in.visible {
-  opacity: 1;
-  transform: translateY(0);
+    opacity: 1;
+    transform: none;
 }
 
-/* Delay opcional */
-.fade-delay-1 { transition-delay: 0.1s; }
-.fade-delay-2 { transition-delay: 0.2s; }
-.fade-delay-3 { transition-delay: 0.3s; }
-.fade-delay-4 { transition-delay: 0.4s; }
-.fade-delay-5 { transition-delay: 0.5s; }
+/* cards lado a lado entram em cascata */
+.card-grid > .fade-in:nth-child(2),
+.tools-grid > .fade-in:nth-child(2) { transition-delay: 0.1s; }
+.card-grid > .fade-in:nth-child(3),
+.tools-grid > .fade-in:nth-child(3) { transition-delay: 0.2s; }
+.card-grid > .fade-in:nth-child(4),
+.tools-grid > .fade-in:nth-child(4) { transition-delay: 0.3s; }
+.card-grid > .fade-in:nth-child(5),
+.tools-grid > .fade-in:nth-child(5) { transition-delay: 0.4s; }
+.card-grid > .fade-in:nth-child(6) { transition-delay: 0.5s; }
+
+@media (prefers-reduced-motion: reduce) {
+    .fade-in {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .timeline-line::after {
+        transform: scaleY(1);
+        transition: none;
+    }
+
+    .timeline-item.current .timeline-dot {
+        animation: none;
+    }
+
+    .about-btn,
+    .about-card,
+    .off-card {
+        transition: none;
+    }
+}

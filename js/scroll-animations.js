@@ -9,7 +9,10 @@ const observer = new IntersectionObserver(
     });
   },
   {
-    threshold: 0.15
+    // aparece quando o topo entra 10% acima da base da tela;
+    // não depende da altura do elemento (blocos maiores que a tela também aparecem)
+    threshold: 0,
+    rootMargin: '0px 0px -10% 0px'
   }
 );
 
