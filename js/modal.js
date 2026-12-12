@@ -1,44 +1,37 @@
+// Modal "Saiba mais" dos projetos.
+// Usa os dados carregados por projects.js (window.projectsReady).
+
 const modal = document.getElementById("project-modal");
+const modalDialog = modal?.querySelector(".modal");
 const modalTitle = document.getElementById("modal-title");
 const modalBody = document.getElementById("modal-body");
-const closeButton = document.querySelector(".modal-close");
+const closeButton = modal?.querySelector(".modal-close");
 
-let projectData = {};
+const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
-// 🔹 CARREGAR JSON
-fetch("/assets/data/projects.json")
-    .then(res => res.json())
-    .then(data => {
-        projectData = data;
-        window.projectData = data; // 🔥 expõe global
-    })
-    .catch(error => {
-        console.error("Erro ao carregar projects.json", error);
-    });
+let activeProjectKey = null;
+let lastFocused = null;
 
-// 🔹 ABRIR MODAL
-document.addEventListener("click", (e) => {
-    const button = e.target.closest("[data-project]");
-    if (!button) return;
+function modalLang() {
+    return window.currentLang ? window.currentLang() : "PT";
+}
 
-    const projectKey = button.dataset.project;
-    const project = projectData[projectKey];
-
-    if (!project) return;
-
-    const lang = localStorage.getItem("lang") || "PT";
-
+function fillModal(project, lang) {
     modalTitle.textContent = project.title;
     modalBody.innerHTML = "";
 
-    /* ===== TECNOLOGIAS ===== */
-    if (project.techs?.length) {
-        const techList = document.createElement("ul");
-        techList.classList.add("modal-techs");
+    /* ===== TECNOLOGIAS (só as que têm ícone no devicon: "id") ===== */
+    const techsWithIcon = (project.techs || []).filter(tech => tech.id);
 
-        project.techs.forEach(tech => {
+    if (techsWithIcon.length) {
+        const techList = document.createElement("ul");
+        techList.className = "modal-techs";
+
+        techsWithIcon.forEach((tech, index) => {
             const li = document.createElement("li");
-            li.innerHTML = `<i class="devicon-${tech}-plain"></i>`;
+            li.title = tech.name;
+            li.style.setProperty("--i", index);
+            li.innerHTML = `<i class="devicon-${tech.id}-plain" aria-hidden="true"></i><span class="visually-hidden">${tech.name}</span>`;
             techList.appendChild(li);
         });
 
@@ -46,40 +39,94 @@ document.addEventListener("click", (e) => {
     }
 
     /* ===== TEXTO MULTILÍNGUE ===== */
-    const content = project.content[lang] || project.content["PT"];
+    const content = project.content[lang] || project.content.PT;
 
-    content.forEach(text => {
+    content.forEach((text, index) => {
         const p = document.createElement("p");
+        p.style.setProperty("--i", index);
         p.innerHTML = text;
         modalBody.appendChild(p);
     });
+}
+
+async function openModal(projectKey, trigger) {
+    const projects = await window.projectsReady;
+    const project = projects?.[projectKey];
+    if (!project) return;
+
+    activeProjectKey = projectKey;
+    lastFocused = trigger || document.activeElement;
+
+    fillModal(project, modalLang());
 
     modal.classList.add("active");
     modal.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
-});
+    modalDialog.scrollTop = 0;
 
-// 🔹 FECHAR MODAL
-closeButton.addEventListener("click", closeModal);
-
-modal.addEventListener("click", (e) => {
-    if (e.target === modal) closeModal();
-});
-
-document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeModal();
-});
+    closeButton.focus();
+}
 
 function closeModal() {
+    if (!modal.classList.contains("active")) return;
+
     modal.classList.remove("active");
     modal.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
+    activeProjectKey = null;
+
+    if (lastFocused && document.contains(lastFocused)) {
+        lastFocused.focus();
+    }
+    lastFocused = null;
 }
 
-window.addEventListener("languageChanged", () => {
-    const activeModal = document.querySelector(".modal.active");
-    if (!activeModal) return;
+// mantém o foco dentro do modal enquanto ele está aberto
+function trapFocus(e) {
+    const focusable = [...modalDialog.querySelectorAll(FOCUSABLE)];
+    if (!focusable.length) return;
 
-    // fecha e reabre automaticamente (simples e eficiente)
-    closeModal();
-});
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+
+    if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+    }
+}
+
+if (modal && modalDialog && modalTitle && modalBody && closeButton) {
+    // 🔹 ABRIR MODAL
+    document.addEventListener("click", (e) => {
+        const button = e.target.closest("[data-project]");
+        if (!button) return;
+
+        openModal(button.dataset.project, button);
+    });
+
+    // 🔹 FECHAR MODAL
+    closeButton.addEventListener("click", closeModal);
+
+    modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeModal();
+    });
+
+    document.addEventListener("keydown", (e) => {
+        if (!modal.classList.contains("active")) return;
+
+        if (e.key === "Escape") closeModal();
+        if (e.key === "Tab") trapFocus(e);
+    });
+
+    // 🔹 TROCA DE IDIOMA COM O MODAL ABERTO: atualiza o conteúdo
+    window.addEventListener("languageChanged", async () => {
+        if (!activeProjectKey) return;
+
+        const projects = await window.projectsReady;
+        const project = projects?.[activeProjectKey];
+        if (project) fillModal(project, modalLang());
+    });
+}

@@ -1,6 +1,25 @@
+/* ===== TEMA ATUAL =====
+   1. a escolha feita no botão de tema (salva em preferredTheme), ou
+   2. o tema do sistema (prefers-color-scheme), acompanhando mudanças ao vivo.
+   Só a escolha explícita é salva: quem nunca escolheu segue o sistema. */
+
+const THEME_STORAGE_KEY = 'preferredTheme';
+const systemLightQuery = window.matchMedia('(prefers-color-scheme: light)');
+
+// a chave antiga 'theme' era gravada em toda visita, mesmo sem escolha do visitante
+localStorage.removeItem('theme');
+
+function savedTheme() {
+    const theme = localStorage.getItem(THEME_STORAGE_KEY);
+    return theme === 'light' || theme === 'dark' ? theme : null;
+}
+
+function currentTheme() {
+    return savedTheme() || (systemLightQuery.matches ? 'light' : 'dark');
+}
+
 function applyTheme(theme) {
     document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('theme', theme);
 
     const themeSwitch = document.getElementById('themeSwitch');
     const themeIcon = document.getElementById('themeIcon');
@@ -25,24 +44,35 @@ function applyTheme(theme) {
 }
 
 function toggleTheme() {
-    const current = localStorage.getItem('theme') || 'dark';
-    const next = current === 'dark' ? 'light' : 'dark';
+    const next = currentTheme() === 'dark' ? 'light' : 'dark';
+
+    // escolha explícita do visitante: passa a valer em todas as páginas
+    localStorage.setItem(THEME_STORAGE_KEY, next);
     applyTheme(next);
 }
 
 function bindTheme() {
     const themeSwitch = document.getElementById('themeSwitch');
 
-    if (!themeSwitch) return;
+    // evita registrar o clique duas vezes (initTheme pode rodar mais de uma vez)
+    if (!themeSwitch || themeSwitch.dataset.bound) return;
+    themeSwitch.dataset.bound = 'true';
 
     themeSwitch.addEventListener('click', toggleTheme);
 }
 
 function initTheme() {
-    const savedTheme = localStorage.getItem('theme') || 'dark';
-    applyTheme(savedTheme);
+    applyTheme(currentTheme());
     bindTheme();
 }
+
+/* aplica já, antes do primeiro desenho da página, para não piscar o tema errado */
+applyTheme(currentTheme());
+
+/* sistema mudou de claro para escuro (ou vice-versa) com a página aberta */
+systemLightQuery.addEventListener('change', () => {
+    if (!savedTheme()) applyTheme(currentTheme());
+});
 
 /* 🔥 quando header carregar */
 window.addEventListener('componentsLoaded', () => {
@@ -56,6 +86,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 /* 🔥 botão voltar (bfcache) */
 window.addEventListener('pageshow', () => {
-    const savedTheme = localStorage.getItem('theme') || 'dark';
-    applyTheme(savedTheme);
+    applyTheme(currentTheme());
 });
+
+window.initTheme = initTheme;

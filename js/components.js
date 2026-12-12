@@ -18,7 +18,7 @@ async function loadComponents() {
 function initAfterComponents() {
     // 🔥 idioma
     if (window.applyLang && window.translations) {
-        const lang = localStorage.getItem('lang') || 'PT';
+        const lang = window.currentLang ? window.currentLang() : 'PT';
         window.applyLang(lang);
     }
 

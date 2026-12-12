@@ -1,16 +1,31 @@
 {
     "nextmind": {
-        "title": "NEXTMIND",
-        "image": "nextmind.jpeg",
+        "title": "NextMind",
+        "featured": true,
+        "image": {
+            "src": "nextmind.jpeg",
+            "width": 1600,
+            "height": 900
+        },
         "link": "https://github.com/Next-Mind",
         "techs": [
-            "flutter",
-            "firebase",
-            "laravel",
-            "php",
-            "mysql",
-            "react"
+            { "id": "flutter", "name": "Flutter" },
+            { "id": "firebase", "name": "Firebase" },
+            { "id": "laravel", "name": "Laravel" },
+            { "id": "php", "name": "PHP" },
+            { "id": "mysql", "name": "MySQL" },
+            { "id": "react", "name": "React" }
         ],
+        "alt": {
+            "PT": "Projeto NextMind",
+            "EN": "NextMind project",
+            "ES": "Proyecto NextMind"
+        },
+        "summary": {
+            "PT": "Projeto multiplataforma focado em saúde mental no ambiente acadêmico pós-pandemia.<br>Vencedor da IV FECITEC – COTIL.",
+            "EN": "Multiplatform project focused on mental health in the academic environment after the pandemic.<br>Winner of the IV FECITEC – COTIL.",
+            "ES": "Proyecto multiplataforma centrado en la salud mental en el entorno académico tras la pandemia.<br>Ganador de la IV FECITEC – COTIL."
+        },
         "content": {
             "PT": [
                 "O <strong>NextMind</strong> é um projeto multiplataforma (Web, Mobile e Desktop) desenvolvido como Projeto Integrador no COTIL.",
@@ -32,15 +47,126 @@
             ]
         }
     },
+    "prometheus": {
+        "title": "Prometheus",
+        "featured": false,
+        "image": {
+            "src": "prometheus.jpeg",
+            "width": 1600,
+            "height": 800
+        },
+        "link": "https://prometheus-lemon.vercel.app/",
+        "techs": [
+            { "id": "astro", "name": "Astro" },
+            { "id": "typescript", "name": "TypeScript" },
+            { "id": "markdown", "name": "MDX" },
+            { "id": "css3", "name": "CSS" },
+            { "id": "vitest", "name": "Vitest" }
+        ],
+        "alt": {
+            "PT": "Página inicial do Prometheus",
+            "EN": "Prometheus home page",
+            "ES": "Página de inicio de Prometheus"
+        },
+        "summary": {
+            "PT": "Plataforma web gratuita que explica ciência com simulações interativas. Sem cadastro, sem anúncios.",
+            "EN": "Free web platform that explains science through interactive simulations. No sign-up, no ads.",
+            "ES": "Plataforma web gratuita que explica ciencia con simulaciones interactivas. Sin registro, sin anuncios."
+        },
+        "content": {
+            "PT": [
+                "O <strong>Prometheus</strong> é uma plataforma web gratuita que explica ciência com simulações interativas: em vez de só ler, você muda um valor e vê o resultado acontecer.",
+                "Os conteúdos vão do básico ao ensino médio e foram pensados para estudantes, professores e curiosos. Física e Geografia já estão disponíveis; Matemática, Química e Biologia estão a caminho.",
+                "O site foi construído com <strong>Astro</strong>, <strong>TypeScript</strong> e <strong>MDX</strong>, e funciona sem cadastro, sem anúncios e sem coleta de dados.",
+                "<span class=\"highlight\">🔥 Como o fogo de Prometeu, conhecimento para todos: código aberto (MIT) e textos sob CC BY-SA 4.0.</span>"
+            ],
+            "EN": [
+                "<strong>Prometheus</strong> is a free web platform that explains science through interactive simulations: instead of just reading, you change a value and watch the result happen.",
+                "The content ranges from the basics to high school level and is designed for students, teachers, and curious minds. Physics and Geography are already available; Mathematics, Chemistry, and Biology are on the way.",
+                "The site was built with <strong>Astro</strong>, <strong>TypeScript</strong>, and <strong>MDX</strong>, and works with no sign-up, no ads, and no data collection.",
+                "<span class=\"highlight\">🔥 Like Prometheus' fire, knowledge for everyone: open source code (MIT) and texts under CC BY-SA 4.0.</span>"
+            ],
+            "ES": [
+                "<strong>Prometheus</strong> es una plataforma web gratuita que explica ciencia con simulaciones interactivas: en lugar de solo leer, cambias un valor y ves el resultado suceder.",
+                "Los contenidos van desde lo básico hasta la secundaria y están pensados para estudiantes, profesores y curiosos. Física y Geografía ya están disponibles; Matemáticas, Química y Biología están en camino.",
+                "El sitio fue construido con <strong>Astro</strong>, <strong>TypeScript</strong> y <strong>MDX</strong>, y funciona sin registro, sin anuncios y sin recopilación de datos.",
+                "<span class=\"highlight\">🔥 Como el fuego de Prometeo, conocimiento para todos: código abierto (MIT) y textos bajo CC BY-SA 4.0.</span>"
+            ]
+        }
+    },
+    "lumeread": {
+        "title": "LumeRead",
+        "featured": false,
+        "image": {
+            "src": "lumeread.jpg",
+            "width": 1672,
+            "height": 941
+        },
+        "playStore": "soon",
+        "techs": [
+            { "id": "flutter", "name": "Flutter" },
+            { "id": "dart", "name": "Dart" },
+            { "name": "Riverpod" },
+            { "name": "Hive" }
+        ],
+        "alt": {
+            "PT": "Ícone do LumeRead e a tela inicial do app em um celular",
+            "EN": "LumeRead icon and the app's home screen on a phone",
+            "ES": "Ícono de LumeRead y la pantalla de inicio de la app en un celular"
+        },
+        "summary": {
+            "PT": "Leitor de e-books EPUB para Android e iOS. 100% local: sem contas, sem nuvem e sem coleta de dados.",
+            "EN": "EPUB e-book reader for Android and iOS. 100% local: no accounts, no cloud, and no data collection.",
+            "ES": "Lector de e-books EPUB para Android e iOS. 100% local: sin cuentas, sin nube y sin recopilación de datos."
+        },
+        "content": {
+            "PT": [
+                "O <strong>LumeRead</strong> é um leitor de e-books em EPUB para Android e iOS, pensado para uma experiência de leitura completa e bonita.",
+                "Tem prateleiras personalizáveis, grifos e notas, busca no livro, dicionário, leitura em voz alta e 4 temas de leitura, incluindo um Paperwhite em preto e branco puro, no espírito do Kindle.",
+                "Também acompanha seus hábitos com estatísticas e sequência de dias de leitura, e gera cards de imagem para compartilhar trechos grifados e a frase do dia.",
+                "Feito com <strong>Flutter</strong>, <strong>Riverpod</strong> e <strong>Hive</strong>, funciona 100% offline: sem cadastro, sem nuvem e sem coleta de dados. Seus livros e anotações ficam só no seu aparelho.",
+                "<span class=\"highlight\">💡 Sua luz para grandes histórias.</span>"
+            ],
+            "EN": [
+                "<strong>LumeRead</strong> is an EPUB e-book reader for Android and iOS, designed for a complete and beautiful reading experience.",
+                "It has customizable shelves, highlights and notes, in-book search, a dictionary, read-aloud, and 4 reading themes, including a pure black-and-white Paperwhite inspired by the Kindle.",
+                "It also tracks your habits with statistics and reading streaks, and creates image cards to share highlighted passages and the quote of the day.",
+                "Built with <strong>Flutter</strong>, <strong>Riverpod</strong>, and <strong>Hive</strong>, it works 100% offline: no sign-up, no cloud, and no data collection. Your books and notes stay on your device only.",
+                "<span class=\"highlight\">💡 Your light for great stories.</span>"
+            ],
+            "ES": [
+                "<strong>LumeRead</strong> es un lector de e-books en EPUB para Android e iOS, pensado para una experiencia de lectura completa y bonita.",
+                "Tiene estanterías personalizables, subrayados y notas, búsqueda en el libro, diccionario, lectura en voz alta y 4 temas de lectura, incluido un Paperwhite en blanco y negro puro, al estilo del Kindle.",
+                "También acompaña tus hábitos con estadísticas y rachas de lectura, y genera tarjetas de imagen para compartir fragmentos subrayados y la frase del día.",
+                "Hecho con <strong>Flutter</strong>, <strong>Riverpod</strong> y <strong>Hive</strong>, funciona 100% sin conexión: sin registro, sin nube y sin recopilación de datos. Tus libros y notas se quedan solo en tu dispositivo.",
+                "<span class=\"highlight\">💡 Tu luz para grandes historias.</span>"
+            ]
+        }
+    },
     "housecoffee": {
         "title": "House Coffee",
-        "image": "house-coffee.jpeg",
+        "featured": false,
+        "image": {
+            "src": "house-coffee.jpeg",
+            "width": 1600,
+            "height": 1039
+        },
         "link": "https://github.com/marlon1402/House_Coffee",
         "techs": [
-            "html5",
-            "css3",
-            "javascript"
+            { "id": "html5", "name": "HTML" },
+            { "id": "css3", "name": "CSS" },
+            { "id": "javascript", "name": "JavaScript" }
         ],
+        "alt": {
+            "PT": "Projeto House Coffee",
+            "EN": "House Coffee project",
+            "ES": "Proyecto House Coffee"
+        },
+        "summary": {
+            "PT": "Projeto front-end focado em design e experiência visual, desenvolvido para uma cafeteria fictícia.",
+            "EN": "Front-end project focused on design and visual experience, developed for a fictional coffee shop.",
+            "ES": "Proyecto front-end centrado en el diseño y la experiencia visual, desarrollado para una cafetería ficticia."
+        },
         "content": {
             "PT": [
                 "O <strong>House Coffee</strong> é um projeto front-end desenvolvido com foco exclusivo em design e experiência do usuário.",

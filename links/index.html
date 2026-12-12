@@ -7,67 +7,113 @@
     <title>Marlon Samuel - Links</title>
     <link rel="icon" href="/assets/images/favicon/favicon.ico" sizes="any">
     <link rel="apple-touch-icon" href="/assets/images/favicon/apple-touch-icon.png">
-    <link rel="stylesheet" sizes="96x96" href="/assets/images/favicon/favicon-96x96.png">
-    <link rel="stylesheet" sizes="192x192" href="/assets/images/favicon/web-app-manifest-192x192.png">
-    <link rel="stylesheet" sizes="512x512" href="/assets/images/favicon/web-app-manifest-512x512.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/assets/images/favicon/favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/images/favicon/web-app-manifest-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/assets/images/favicon/web-app-manifest-512x512.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
     <link rel="stylesheet" href="/css/reset.css" />
     <link rel="stylesheet" href="/css/variables.css" />
     <link rel="stylesheet" href="/css/base.css" />
-    <link rel="stylesheet" href="/css/pages/links.css" />
     <link rel="stylesheet" href="/css/layout.css">
+    <link rel="stylesheet" href="/css/pages/links.css" />
     <script defer src="https://cloud.umami.is/script.js" data-website-id="1ac6eaee-8a1a-48ba-b2e2-99d903032dd6"></script>
 </head>
 
-<body>
+<!-- Página no estilo "link na bio": sem cabeçalho de propósito.
+     Idioma e tema seguem o que o visitante escolheu nas outras páginas. -->
+<body class="links-body">
     <div class="bg-bubble" aria-hidden="true"><div class="bg-bubble-dots"></div></div>
 
     <main class="links-page">
         <section class="profile">
             <div class="avatar-wrapper">
-                <img src="/assets/images/Marlon.jpeg" alt="Foto do Marlon">
+                <img src="/assets/images/Marlon.jpeg" width="855" height="855" alt="Foto do Marlon"
+                    data-i18n-attr="alt:aboutAvatarAlt">
+
+                <!-- status no estilo do GitHub: emoji no canto da foto; a frase aparece
+                     ao passar o mouse (desktop) ou ao tocar (celular).
+                     Para trocar: o emoji fica aqui, a frase em "linksStatus" no translation.json -->
+                <button type="button" class="status-badge" aria-expanded="false"
+                    data-umami-event="links-status">
+                    <span class="status-emoji" aria-hidden="true">📚</span>
+                    <span class="status-text" data-i18n="linksStatus">Sempre aprendendo algo novo</span>
+                </button>
             </div>
 
             <h1>Marlon Samuel</h1>
 
-            <p class="role">
-                Full Stack Developer<br />
-                Flutter, Java, PHP, C# and more!
+            <p class="role" data-i18n="linksRole">
+                Desenvolvedor Full Stack<br>
+                Flutter, Java, PHP, C# e muito mais!
             </p>
         </section>
 
         <section class="social-links">
-            <a href="https://github.com/marlon1402" target="_blank" aria-label="Github" data-umami-event="social-github"><i
-                    class="fa-brands fa-github"></i></a>
-            <a href="https://www.linkedin.com/in/marlonsamuel1402/" target="_blank" aria-label="Linkedin" data-umami-event="social-linkedin"><i
-                    class="fa-brands fa-linkedin"></i></a>
-            <a href="mailto:marlonsamuel.dev@gmail.com" target="_blank" aria-label="Email" data-umami-event="social-email"><i
-                    class="fa-solid fa-envelope"></i></a>
+            <a href="https://github.com/marlon1402" target="_blank" rel="noopener noreferrer"
+                aria-label="Github" data-i18n-attr="aria-label:ariaGithub" data-umami-event="social-github">
+                <i class="fa-brands fa-github" aria-hidden="true"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/marlonsamuel1402/" target="_blank" rel="noopener noreferrer"
+                aria-label="Linkedin" data-i18n-attr="aria-label:ariaLinkedin" data-umami-event="social-linkedin">
+                <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+            </a>
+            <a href="mailto:marlonsamuel.dev@gmail.com?subject=Contato%20pelo%20portf%C3%B3lio&amp;body=Ol%C3%A1%2C%20Marlon!%20Tudo%20bem%3F%0D%0A%0D%0AEncontrei%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20sobre%3A%0D%0A%0D%0A" data-mailto="marlonsamuel.dev@gmail.com"
+                aria-label="Email" data-i18n-attr="aria-label:ariaEmail" data-umami-event="social-email">
+                <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+            </a>
         </section>
 
         <section class="main-links">
-            <span class="section-label">Links</span>
+            <h2 class="section-label" data-i18n="linksLabel">Links</h2>
 
-            <a class="link-button" href="/index.html" data-umami-event="portfolio">
-                <span>Personal Website</span>
+            <a class="link-button" href="/" data-umami-event="portfolio">
+                <span class="link-label">
+                    <i class="fa-solid fa-globe" aria-hidden="true"></i>
+                    <span data-i18n="linksWebsite">Site pessoal</span>
+                </span>
             </a>
 
-            <a class="link-button" href="/assets/cv/marlon-samuel-cv-en.pdf" target="_blank" data-umami-event="curriculo-en">
-                <span>📄 CV (ENG) 🇺🇸</span>
+            <a class="link-button" href="/projetos/" data-umami-event="projetos">
+                <span class="link-label">
+                    <i class="fa-solid fa-code" aria-hidden="true"></i>
+                    <span data-i18n="projectsTitle">Projetos</span>
+                </span>
             </a>
 
-            <a class="link-button" href="/assets/cv/marlon-samuel-cv-es.pdf" target="_blank" data-umami-event="curriculo-pt">
-                <span>📄 CV (ES) 🇪🇸</span>
+            <a class="link-button" href="/assets/cv/marlon-samuel-cv-en.pdf" target="_blank" hreflang="en"
+                data-umami-event="curriculo-en">
+                <span class="link-label">
+                    <i class="fa-regular fa-file-lines" aria-hidden="true"></i>
+                    <span><span data-i18n="linksCv">Currículo</span> · English</span>
+                </span>
             </a>
 
-            <a class="link-button" href="/assets/cv/marlon-samuel-cv-br.pdf" target="_blank" data-umami-event="curriculo-pt">
-                <span>📄 CV (PT) 🇧🇷</span>
+            <a class="link-button" href="/assets/cv/marlon-samuel-cv-es.pdf" target="_blank" hreflang="es"
+                data-umami-event="curriculo-es">
+                <span class="link-label">
+                    <i class="fa-regular fa-file-lines" aria-hidden="true"></i>
+                    <span><span data-i18n="linksCv">Currículo</span> · Español</span>
+                </span>
+            </a>
+
+            <a class="link-button" href="/assets/cv/marlon-samuel-cv-br.pdf" target="_blank" hreflang="pt-BR"
+                data-umami-event="curriculo-pt">
+                <span class="link-label">
+                    <i class="fa-regular fa-file-lines" aria-hidden="true"></i>
+                    <span><span data-i18n="linksCv">Currículo</span> · Português</span>
+                </span>
             </a>
         </section>
 
+        <!-- rodapé discreto, como no Linktree -->
+        <footer class="links-footer">
+            <a href="/" data-i18n="navHome" data-umami-event="links-footer">&lt;/Marlon&gt;</a>
+        </footer>
     </main>
+
+    <script src="/js/lang.js"></script>
+    <script src="/js/theme.js"></script>
+    <script src="/js/links.js"></script>
 </body>
-<script src="/js/lang.js"></script>
-<script src="/js/theme.js"></script>
 
 </html>

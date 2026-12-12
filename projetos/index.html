@@ -4,21 +4,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Marlon Samuel - Projects</title>
-    <link rel="icon" href="assets/images/favicon/favicon.ico" sizes="any">
+    <title>Marlon Samuel - Projetos</title>
     <link rel="icon" href="/assets/images/favicon/favicon.ico" sizes="any">
     <link rel="apple-touch-icon" href="/assets/images/favicon/apple-touch-icon.png">
-    <link rel="stylesheet" sizes="96x96" href="/assets/images/favicon/favicon-96x96.png">
-    <link rel="stylesheet" sizes="192x192" href="/assets/images/favicon/web-app-manifest-192x192.png">
-    <link rel="stylesheet" sizes="512x512" href="/assets/images/favicon/web-app-manifest-512x512.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/assets/images/favicon/favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/images/favicon/web-app-manifest-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/assets/images/favicon/web-app-manifest-512x512.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/devicon.min.css">
     <link rel="stylesheet" href="/css/reset.css">
     <link rel="stylesheet" href="/css/layout.css">
     <link rel="stylesheet" href="/css/variables.css">
     <link rel="stylesheet" href="/css/base.css">
     <link rel="stylesheet" href="/css/pages/projects.css">
     <link rel="stylesheet" href="/css/components/modal.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+    <script defer src="https://cloud.umami.is/script.js"
+        data-website-id="1ac6eaee-8a1a-48ba-b2e2-99d903032dd6"></script>
 </head>
 
 <body>
@@ -28,74 +29,14 @@
 
     <main class="projects-page">
         <section class="projects-hero">
-            <h1 data-i18n="projectsTitle"></h1>
+            <h1 data-i18n="projectsTitle">Projetos</h1>
+            <div class="title-divider" aria-hidden="true"></div>
         </section>
 
-        <section class="projects-list">
-            <article class="project-card featured fade-in">
-                <div class="project-image">
-                    <img src="/assets/images/projects/nextmind.jpeg" alt="Projeto Next Mind">
-                </div>
+        <!-- cards gerados por /js/projects.js a partir de /assets/data/projects.json -->
+        <section class="projects-list" id="projectsList"></section>
 
-                <div class="project-content">
-                    <ul class="project-tags">
-                        <li>Flutter</li>
-                        <li>Firebase</li>
-                        <li>Laravel</li>
-                        <li>MySQL</li>
-                    </ul>
-
-                    <h2 class="project-title">NEXTMIND</h2>
-
-                    <p class="project-description" data-i18n="projectNextmindDesc"></p>
-
-                    <div class="project-actions">
-                        <button class="project-button outline" data-project="nextmind"
-                            data-umami-event="project-nextmind-more" data-i18n="btnMore">
-                        </button>
-
-                        <a href="https://github.com/Next-Mind" target="_blank" class="project-button"
-                            data-umami-event="project-nextmind" data-i18n="btnViewProject">
-                        </a>
-                    </div>
-
-                </div>
-            </article>
-
-            <article class="project-card fade-in">
-
-                <div class="project-image">
-                    <img src="/assets/images/projects/house-coffee.jpeg" alt="Projeto exemplo">
-                </div>
-
-                <div class="project-content">
-
-                    <ul class="project-tags">
-                        <li>HTML</li>
-                        <li>CSS</li>
-                        <li>JavaScript</li>
-                    </ul>
-
-                    <h2 class="project-title">HOUSE COFFEE</h2>
-
-                    <p class="project-description" data-i18n="projectHouseDesc"></p>
-
-                    <div class="project-actions">
-                        <button class="project-button outline" data-project="housecoffee"
-                            data-umami-event="project-housecoffee-more" data-i18n="btnMore">
-                        </button>
-
-                        <a href="https://github.com/marlon1402/House_Coffee" target="_blank"
-                            class="project-button primary" data-umami-event="project-housecoffee"
-                            data-i18n="btnViewProject">
-                        </a>
-                    </div>
-
-                </div>
-            </article>
-        </section>
-
-        <div class="section-divider">
+        <div class="section-divider" aria-hidden="true">
             <span></span>
             <span></span>
             <span></span>
@@ -103,41 +44,46 @@
 
         <section class="projects-construction fade-in">
 
-            <img src="/assets/images/construct.png" alt="Ilustração de projetos em desenvolvimento"
+            <img src="/assets/images/construct.png" width="2000" height="2000" loading="lazy" decoding="async"
+                alt="Ilustração de projetos em desenvolvimento" data-i18n-attr="alt:constructionAlt"
                 class="construction-image">
 
-            <p class="construction-text" data-i18n="constructionText">
-            </p>
+            <p class="construction-text" data-i18n="constructionText"><strong>Novos projetos estão em
+                    desenvolvimento.</strong><br>Gosto de explorar ideias com calma, estudar novas tecnologias e
+                construir soluções com propósito. Em breve, mais projetos farão parte deste espaço.</p>
 
         </section>
     </main>
-</body>
 
-<!-- MODAL DINÂMICO -->
-<div class="modal-overlay" id="project-modal" aria-hidden="true">
+    <!-- MODAL DINÂMICO -->
+    <div class="modal-overlay" id="project-modal" aria-hidden="true">
 
-    <div class="modal">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
 
-        <button class="modal-close" aria-label="Fechar modal">
-            &times;
-        </button>
+            <button type="button" class="modal-close" aria-label="Fechar modal"
+                data-i18n-attr="aria-label:modalClose">
+                &times;
+            </button>
 
-        <div class="modal-content">
+            <div class="modal-content">
 
-            <h2 class="modal-title" id="modal-title"></h2>
+                <h2 class="modal-title" id="modal-title"></h2>
 
-            <div class="modal-body" id="modal-body">
-                <!-- conteúdo injetado via JS -->
+                <div class="modal-body" id="modal-body">
+                    <!-- conteúdo injetado via JS -->
+                </div>
+
             </div>
-
         </div>
+
     </div>
 
-</div>
-<script src="/js/lang.js"></script>
-<script src="/js/components.js"></script>
-<script src="/js/theme.js"></script>
-<script src="/js/modal.js" defer></script>
-<script src="/js/scroll-animations.js"></script>
+    <script src="/js/lang.js"></script>
+    <script src="/js/components.js"></script>
+    <script src="/js/theme.js"></script>
+    <script src="/js/projects.js"></script>
+    <script src="/js/modal.js"></script>
+    <script src="/js/scroll-animations.js"></script>
+</body>
 
 </html>

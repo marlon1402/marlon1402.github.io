@@ -1,3 +1,19 @@
+/* PÁGINA "LINK NA BIO" — sem cabeçalho, conteúdo centralizado na tela */
+
+.links-body {
+  margin: 0;
+}
+
+.links-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 32px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
 /* PROFILE */
 
 .profile {
@@ -5,16 +21,106 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  margin-bottom: 32px;
 }
 
 .avatar-wrapper {
-  width: 250px;
-  height: 250px;
+  position: relative;
+  width: 220px;
+  height: 220px;
   border-radius: 50%;
   border: 1px solid var(--purple-main);
   padding: 4px;
-  margin-bottom: 16px;
+  margin-bottom: 20px;
+}
+
+/* STATUS NA FOTO (estilo GitHub)
+   Círculo com emoji no canto inferior direito da borda; ao abrir, vira uma
+   pílula com a frase. O centro do círculo fica sobre a borda da foto, a 45°
+   (85,4% da largura/altura). */
+
+.status-badge {
+  --status-size: 40px;
+
+  position: absolute;
+  z-index: 2;
+  left: calc(85.4% - var(--status-size) / 2);
+  top: calc(85.4% - var(--status-size) / 2);
+
+  display: flex;
+  align-items: center;
+  /* largura do conteúdo (posicionado, ele usaria a largura da foto como limite) */
+  width: max-content;
+  height: var(--status-size);
+  max-width: var(--status-size);
+  padding: 0;
+  overflow: hidden;
+
+  border: 1px solid rgba(124, 58, 237, 0.55);
+  border-radius: 999px;
+  background: var(--bg-secondary);
+  color: var(--text-main);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+
+  transition: max-width 0.35s ease, border-color 0.2s ease;
+}
+
+.status-emoji {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: calc(var(--status-size) - 2px);
+  height: calc(var(--status-size) - 2px);
+  font-size: calc(var(--status-size) * 0.48);
+  line-height: 1;
+}
+
+.status-text {
+  padding-right: 14px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+/* aberto: toque (.open), teclado (:focus-visible) ou mouse (hover, abaixo) */
+.status-badge.open,
+.status-badge:focus-visible {
+  max-width: 280px;
+  border-color: var(--purple-main);
+}
+
+.status-badge.open .status-text,
+.status-badge:focus-visible .status-text {
+  opacity: 1;
+  transition-delay: 0.1s;
+}
+
+.status-badge:focus-visible {
+  outline: 2px solid var(--purple-soft);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .status-badge:hover {
+    max-width: 280px;
+    border-color: var(--purple-main);
+  }
+
+  .status-badge:hover .status-text {
+    opacity: 1;
+    transition-delay: 0.1s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status-badge,
+  .status-text {
+    transition: none;
+  }
 }
 
 .avatar-wrapper img {
@@ -25,33 +131,39 @@
 }
 
 .profile h1 {
+  margin: 0;
   font-size: 1.6rem;
   font-weight: 600;
 }
 
 .profile .role {
+  margin: 8px 0 0;
   font-size: 0.9rem;
   color: var(--text-secondary);
-  margin-top: 6px;
-  line-height: 1.4;
+  line-height: 1.5;
 }
 
 /* SOCIAL LINKS */
 
-.links-page {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
 .social-links {
   display: flex;
-  gap: 1.5rem;
-  margin-top: 2rem;
-  font-size: 2rem;
+  gap: 0.75rem;
+  margin-top: 20px;
+  font-size: 1.9rem;
 }
 
-.social-links a:hover {
+.social-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+}
+
+.social-links a:focus-visible {
+  outline: 2px solid var(--purple-soft);
+  outline-offset: 2px;
   color: var(--purple-soft);
 }
 
@@ -60,17 +172,18 @@
 .main-links {
   width: 100%;
   max-width: 360px;
+  margin-top: 28px;
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 
 .section-label {
-  font-size: 1.5rem;
+  margin: 0 0 4px;
+  font-size: 1.2rem;
+  font-weight: 500;
   text-align: center;
   color: var(--text-secondary);
-  margin-top: 15px;
-  margin-bottom: 8px;
 }
 
 .link-button {
@@ -79,14 +192,20 @@
 
   padding: 14px;
   text-align: center;
+  border: 1px solid rgba(124, 58, 237, 0.25);
   border-radius: 14px;
 
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.06);
   color: var(--text-main);
   text-decoration: none;
   font-size: 0.9rem;
 
-  transition: transform 0.2s ease;
+  transition: transform 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+/* tema claro: fundo escuro translúcido, senão o botão some no branco */
+[data-theme="light"] .link-button {
+  background: rgba(0, 0, 0, 0.04);
 }
 
 .link-button::before {
@@ -102,22 +221,222 @@
   transition: transform 0.35s ease;
 }
 
-.link-button span{
+.link-label {
   position: relative;
   z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
 }
 
-.link-button:hover::before,
+.link-label i {
+  color: var(--purple-soft);
+  transition: color 0.2s ease;
+}
+
+[data-theme="light"] .link-label i {
+  color: var(--purple-main);
+}
+
+/* preenchimento roxo: teclado sempre; hover só em dispositivos com mouse
+   (no celular o hover ficava "preso" depois do toque) */
+.link-button:focus-visible {
+  outline: 2px solid var(--purple-soft);
+  outline-offset: 3px;
+}
+
 .link-button:focus-visible::before {
   transform: scaleX(1);
 }
 
-.link-button:hover,
-.link-button:focus-visible {
-  transform: translateY(-2px);
+.link-button:focus-visible,
+.link-button:focus-visible .link-label i {
+  color: #fff;
+  border-color: var(--purple-main);
+}
+
+@media (hover: hover) {
+  .social-links a:hover {
+    color: var(--purple-soft);
+  }
+
+  .link-button:hover {
+    transform: translateY(-2px);
+    color: #fff;
+    border-color: var(--purple-main);
+  }
+
+  .link-button:hover::before {
+    transform: scaleX(1);
+  }
+
+  .link-button:hover .link-label i {
+    color: #fff;
+  }
 }
 
 .link-button:active::before {
   background: var(--purple-soft);
   transform: scaleX(1);
+}
+
+.link-button:active,
+.link-button:active .link-label i {
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link-button,
+  .link-button::before {
+    transition: none;
+  }
+}
+
+/* RODAPÉ — mesma assinatura do rodapé do menu mobile */
+
+.links-footer {
+  margin-top: 28px;
+}
+
+.links-footer a {
+  display: inline-block;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  opacity: 0.6;
+  transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+.links-footer a:focus-visible {
+  opacity: 1;
+  color: var(--purple-soft);
+  outline: 2px solid var(--purple-soft);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .links-footer a:hover {
+    opacity: 1;
+    color: var(--purple-soft);
+  }
+}
+
+/* MOBILE — estilo Linktree:
+   perfil compacto no topo, botões em pílula de largura total,
+   ícone fixo à esquerda e texto centralizado */
+
+@media (max-width: 600px) {
+  .links-page {
+    justify-content: flex-start;
+    padding: 40px 16px 24px;
+  }
+
+  /* no celular o rodapé fica colado no fim da tela */
+  .links-footer {
+    margin-top: auto;
+    padding-top: 32px;
+  }
+
+  .avatar-wrapper {
+    width: 96px;
+    height: 96px;
+    padding: 3px;
+    margin-bottom: 14px;
+  }
+
+  /* no celular não sobra espaço à direita da foto: a pílula cresce para a
+     esquerda, com o emoji fixo no canto */
+  .status-badge {
+    --status-size: 30px;
+    left: auto;
+    right: calc(14.6% - var(--status-size) / 2);
+    flex-direction: row-reverse;
+    font-size: 0.78rem;
+  }
+
+  .status-text {
+    padding-right: 0;
+    padding-left: 12px;
+  }
+
+  /* aberta, a pílula vai no máximo até a margem esquerda da página
+     (borda direita da pílula ≈ 50vw + 48px; margem da página = 16px);
+     se a frase não couber em uma linha, quebra em duas em vez de sair da tela */
+  .status-badge {
+    height: auto;
+    min-height: var(--status-size);
+  }
+
+  .status-badge.open {
+    max-width: calc(50vw + 32px);
+  }
+
+  .status-badge.open .status-text {
+    padding-block: 5px;
+    line-height: 1.25;
+    white-space: normal;
+  }
+
+  .profile h1 {
+    font-size: 1.25rem;
+  }
+
+  .profile .role {
+    margin-top: 4px;
+    font-size: 0.85rem;
+  }
+
+  .social-links {
+    gap: 0.25rem;
+    margin-top: 12px;
+    font-size: 1.5rem;
+  }
+
+  .social-links a {
+    width: 44px;
+    height: 44px;
+  }
+
+  .main-links {
+    max-width: none;
+    margin-top: 24px;
+    gap: 14px;
+  }
+
+  /* o Linktree não tem título acima dos botões */
+  .section-label {
+    display: none;
+  }
+
+  .link-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 56px;
+    padding: 14px 56px;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+
+  .link-label {
+    position: static;
+  }
+
+  .link-label > span {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ícone preso na lateral esquerda do botão */
+  .link-label i {
+    position: absolute;
+    left: 22px;
+    top: 50%;
+    z-index: 1;
+    transform: translateY(-50%);
+    font-size: 1.05rem;
+  }
 }

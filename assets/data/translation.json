@@ -43,15 +43,19 @@
             "mindset3Text": "Aprender faz parte do processo. Cada projeto é uma oportunidade de melhorar técnica e pessoalmente.",
             "aboutFinalText": "Acredito que tecnologia faz sentido quando utilizada para criar soluções claras, úteis e bem pensadas. Ao longo da minha trajetória, aprendi que desenvolver software vai muito além de escrever código: envolve compreender pessoas, contextos e problemas, transformando ideias em algo que realmente possa ser utilizado.\n\nEste espaço representa uma parte do meu percurso, dos projetos que construí, dos conhecimentos que adquiri e da evolução que continuo buscando. Ainda há muito a explorar, aprender e desenvolver — e é justamente isso que me motiva a seguir em frente.",
             "projectsTitle": "Projetos",
-            "projectNextmindAlt": "Projeto Next Mind",
-            "projectNextmindDesc": "Projeto multiplataforma focado em saúde mental no ambiente acadêmico pós-pandemia.<br>Vencedor da IV FECITEC – COTIL.",
-            "projectHouseAlt": "Projeto House Coffee",
-            "projectHouseDesc": "Projeto front-end focado em design e experiência visual, desenvolvido para uma cafeteria fictícia.",
             "btnMore": "Saiba mais",
             "btnViewProject": "Ver projeto",
+            "playStoreSoon": "Em breve na Play Store!",
             "constructionAlt": "Ilustração de projetos em desenvolvimento",
             "constructionText": "<strong>Novos projetos estão em desenvolvimento.</strong><br>Gosto de explorar ideias com calma, estudar novas tecnologias e construir soluções com propósito. Em breve, mais projetos farão parte deste espaço.",
-            "modalClose": "Fechar modal"
+            "modalClose": "Fechar modal",
+            "linksRole": "Desenvolvedor Full Stack\nFlutter, Java, PHP, C# e muito mais!",
+            "linksLabel": "Links",
+            "linksWebsite": "Site pessoal",
+            "linksCv": "Currículo",
+            "linksStatus": "Sempre aprendendo algo novo",
+            "mailSubject": "Contato pelo portfólio",
+            "mailBody": "Olá, Marlon! Tudo bem?\n\nEncontrei seu portfólio e gostaria de conversar sobre:\n\n"
         }
     },
     "EN": {
@@ -98,15 +102,19 @@
             "mindset3Text": "Learning is part of the process. Every project is an opportunity to grow both technically and personally.",
             "aboutFinalText": "I believe technology matters when it is used to create clear, useful, and well-thought-out solutions. Throughout my journey, I have learned that software development goes far beyond writing code: it involves understanding people, contexts, and problems, and turning ideas into something that can make a real difference.\n\nThis space represents part of my journey, the projects I have built, the knowledge I have gained, and the growth I continue to pursue. There is still so much to explore, learn, and create — and that is exactly what motivates me to keep moving forward.",
             "projectsTitle": "Projects",
-            "projectNextmindAlt": "Next Mind Project",
-            "projectNextmindDesc": "Multiplatform project focused on mental health in the academic environment after the pandemic.<br>Winner of the IV FECITEC – COTIL.",
-            "projectHouseAlt": "House Coffee Project",
-            "projectHouseDesc": "Front-end project focused on design and visual experience, developed for a fictional coffee shop.",
             "btnMore": "Learn more",
             "btnViewProject": "View project",
+            "playStoreSoon": "Coming soon to the Play Store!",
             "constructionAlt": "Projects under development illustration",
             "constructionText": "<strong>New projects are in development.</strong><br>I like to explore ideas calmly, study new technologies and build meaningful solutions. Soon, more projects will be part of this space.",
-            "modalClose": "Close modal"
+            "modalClose": "Close modal",
+            "linksRole": "Full Stack Developer\nFlutter, Java, PHP, C# and more!",
+            "linksLabel": "Links",
+            "linksWebsite": "Personal website",
+            "linksCv": "Resume",
+            "linksStatus": "Always learning something new",
+            "mailSubject": "Contact from your portfolio",
+            "mailBody": "Hi, Marlon! How are you?\n\nI found your portfolio and would like to talk about:\n\n"
         }
     },
     "ES": {
@@ -153,15 +161,19 @@
             "mindset3Text": "Aprender forma parte del proceso. Cada proyecto es una oportunidad para mejorar técnica y personalmente.",
             "aboutFinalText": "Creo que la tecnología cobra sentido cuando se utiliza para crear soluciones claras, útiles y bien pensadas. A lo largo de mi trayectoria, he aprendido que desarrollar software va mucho más allá de escribir código: implica comprender a las personas, sus contextos y sus problemas, transformando ideas en algo que realmente pueda utilizarse.\n\nEste espacio representa una parte de mi recorrido, de los proyectos que he construido, de los conocimientos que he adquirido y del crecimiento que sigo buscando. Todavía hay mucho por explorar, aprender y desarrollar, y precisamente eso es lo que me motiva a seguir adelante.",
             "projectsTitle": "Proyectos",
-            "projectNextmindAlt": "Proyecto Next Mind",
-            "projectNextmindDesc": "Proyecto multiplataforma centrado en la salud mental en el entorno académico tras la pandemia.<br>Ganador de la IV FECITEC – COTIL.",
-            "projectHouseAlt": "Proyecto House Coffee",
-            "projectHouseDesc": "Proyecto front-end centrado en el diseño y la experiencia visual, desarrollado para una cafetería ficticia.",
             "btnMore": "Saber más",
             "btnViewProject": "Ver proyecto",
+            "playStoreSoon": "¡Próximamente en Play Store!",
             "constructionAlt": "Ilustración de proyectos en desarrollo",
             "constructionText": "<strong>Nuevos proyectos están en desarrollo.</strong><br>Me gusta explorar ideas con calma, estudiar nuevas tecnologías y construir soluciones con propósito. Pronto, más proyectos formarán parte de este espacio.",
-            "modalClose": "Cerrar modal"
+            "modalClose": "Cerrar modal",
+            "linksRole": "Desarrollador Full Stack\n¡Flutter, Java, PHP, C# y mucho más!",
+            "linksLabel": "Enlaces",
+            "linksWebsite": "Sitio personal",
+            "linksCv": "Currículum",
+            "linksStatus": "Siempre aprendiendo algo nuevo",
+            "mailSubject": "Contacto desde tu portafolio",
+            "mailBody": "¡Hola, Marlon! ¿Qué tal?\n\nEncontré tu portafolio y me gustaría hablar sobre:\n\n"
         }
     }
 }

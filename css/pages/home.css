@@ -28,6 +28,9 @@ body {
   display: block;
   width: clamp(110px, 30vh, 250px);
   height: clamp(110px, 30vh, 250px);
+  /* a imagem não é quadrada (589x640): mantém a proporção dentro do quadrado
+     em vez de achatar — o PNG é transparente, então a sobra não aparece */
+  object-fit: contain;
 }
 
 .identity h1 {
@@ -40,8 +43,12 @@ body {
   font-size: 0.95rem;
 }
 
+/* colunas iguais: os dois botões ficam com a largura do maior texto,
+   em qualquer idioma */
 .actions {
-  display: flex;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
   gap: 1rem;
   margin-top: clamp(0rem, 1.5vh, 1rem);
 }
@@ -50,6 +57,8 @@ body {
   padding: 0.6rem 1.5rem;
   border-radius: var(--radius);
   font-size: 0.9rem;
+  text-align: center;
+  white-space: nowrap;
 }
 
 .btn.primary {
@@ -93,17 +102,14 @@ body {
     padding: 0 0.5rem;
   }
 
-  /* botões lado a lado para economizar altura */
+  /* botões lado a lado para economizar altura, cada um com até 160px */
   .actions {
     width: 100%;
-    justify-content: center;
+    max-width: calc(160px * 2 + 1rem);
   }
 
   .btn {
-    flex: 1;
-    max-width: 160px;
     padding: 0.6rem 1rem;
-    text-align: center;
   }
 
   .social {
